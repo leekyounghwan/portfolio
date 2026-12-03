@@ -1,13 +1,33 @@
 // 연도별 히스토리 — TODO: 본인 히스토리로 바꿔주세요 (개수는 자유)
+// year 없이 적은 항목은 앞뒤 연도 사이의 작은 점으로 들어갑니다. 적은 순서대로 호에 놓여요.
+//   예) { year: '2021', ... },
+//       { title: '첫 팀 프로젝트', desc: '교내 해커톤 우수상' },   ← 2021과 2023 사이
+//       { year: '2023', ... },
 const HISTORY = [
-  { year: '2019', title: '첫 코드', desc: '처음으로 프로그래밍을 접한 해.' },
-  { year: '2020', title: '컴퓨터공학 입문', desc: '자료구조와 알고리즘을 공부하기 시작.' },
-  { year: '2021', title: '첫 웹 서비스', desc: '직접 기획하고 만든 첫 웹 서비스 배포.' },
-  { year: '2022', title: '팀 프로젝트', desc: '협업과 코드 리뷰를 처음 경험.' },
-  { year: '2023', title: '프론트엔드 심화', desc: 'React와 TypeScript로 실서비스 개발.' },
-  { year: '2024', title: '백엔드 확장', desc: 'API 설계와 배포 파이프라인 구축.' },
-  { year: '2025', title: '포트폴리오 정리', desc: '지금까지의 작업을 한곳에 모으기 시작.' },
-  { year: '2026', title: '지금', desc: '새로운 팀에서 함께 만들 일을 찾는 중.' },
+  { year: '2020', title: '', desc: '' },
+  { title: '완산고등학교 졸업', desc: '' },
+  { year: '2021', title: '', desc: '' },
+  { title: '신구대학교 IT소프트웨어과 입학', desc: '' },
+  { year: '2022', title: '', desc: ''},
+  { title: '군입대', desc: '22사단 정보통신대대 수송부' },
+  { year: '2023', title: '', desc: ''},
+  { title: '육군 수송 부사관 임관', desc: '' },
+  { year: '2024', title: '', desc: '' },
+  { title: '전역', desc: '' },
+  { title: '미국-캐나다 어학연수', desc: '샌디에고-토론토' },
+  { year: '2025', title: '', desc: '' },
+  { title: '복학', desc: '' },
+  { title: '프로젝트', desc: '포토부스 프로그램 구현' },
+  { title: '프로젝트', desc: '여행 SNS 앱 구현' },
+  { year: '2026', title: '', desc: '' },
+  { title: '컴퓨터소프트웨어과 학회장', desc: '' },
+  { title: '학회연합회 부학연장', desc: '' },
+  { title: '프로젝트', desc: '포토부스 프로그램 구현' },
+  { title: '프로젝트', desc: '학습 몰입도 분석 및 실시간 행동 교정 솔루션 개발' },
+  { title: '해외봉사', desc: '말레이시아 쿠알라룸푸르 난민학교' },
+  { title: '프로젝트', desc: '관계 맞춤형 AI 미션 기반 관계 유지 앱 개발' },
+  { title: '프로젝트', desc: '여행 계획화 및 여행 아카이브 웹 개발' },
+
 ];
 
 const STEP_DEG = 17;        // 연도 사이의 호 각도
@@ -28,11 +48,14 @@ const items = HISTORY.map((h, i) => {
   stage.insertBefore(dot, list);
   dots.push(dot);
 
+  const mid = !h.year; // 연도 사이 항목
+  if (mid) dot.classList.add('is-mid');
   const li = document.createElement('li');
-  li.className = 'year';
+  li.className = mid ? 'year is-mid' : 'year';
+  const text = h.title.replace(/<br>/g, ' ');
   li.innerHTML = `
-    <button class="year-btn" type="button" aria-label="${h.year}년: ${h.title}">
-      <span class="year-num">${h.year}</span>
+    <button class="year-btn" type="button" aria-label="${mid ? text : `${h.year}년: ${text}`}">
+      <span class="year-num">${mid ? '' : h.year}</span>
     </button>
     <div class="year-detail"><strong>${h.title}</strong><span>${h.desc}</span></div>`;
   li.querySelector('button').addEventListener('click', () => goTo(i));
@@ -49,11 +72,11 @@ count.className = 'history-count';
 count.setAttribute('aria-live', 'polite');
 stage.appendChild(count);
 
-// 넓은 화면: 소개·히스토리·스택 한 화면(aboutPin)이 고정되고 그 스크롤로 연도를 돌린다
-// 좁은 화면: 히스토리 칸(track)만 고정된다
-const pin = document.getElementById('aboutPin');
+// 넓은 화면: 페이지는 그냥 내려가고, 히스토리 위에 커서를 두고 휠을 굴릴 때만 연도가 돈다
+// 좁은 화면(터치): 히스토리 칸(track)이 고정되고 페이지 스크롤로 연도를 돌린다
+const historyBox = document.getElementById('history');
 const narrowMQ = matchMedia('(max-width: 900px)');
-const scroller = () => (narrowMQ.matches || !pin ? track : pin);
+const wheelMode = () => !narrowMQ.matches;
 const TRACK_H = `calc(${N - 1} * ${STEP_VH}vh + 100vh)`;
 
 // 연도마다 스크롤이 살짝 멈추도록 스냅 지점
@@ -65,10 +88,10 @@ const snaps = HISTORY.map((_, i) => {
 });
 
 function applyMode() {
-  const el = scroller();
-  track.style.height = el === track ? TRACK_H : '';
-  if (pin) pin.style.height = el === pin ? TRACK_H : '';
-  if (snaps[0].parentNode !== el) snaps.forEach((m) => el.appendChild(m));
+  const narrow = !wheelMode();
+  track.style.height = narrow ? TRACK_H : '';
+  if (narrow && snaps[0].parentNode !== track) snaps.forEach((m) => track.appendChild(m));
+  if (!narrow && snaps[0].parentNode) snaps.forEach((m) => m.remove());
 }
 applyMode();
 
@@ -83,12 +106,13 @@ function measure() {
   const cx = W * (narrow ? 0.26 : 0.2) - R; // 소개 옆 칸에 맞춰 호를 왼쪽으로
   const cy = H / 2;
   arc.style.cssText = `left:${cx - R}px;top:${cy - R}px;width:${2 * R}px;height:${2 * R}px`;
-  items.forEach((it) => { it.w = it.num.offsetWidth; }); // 연도마다 글자 폭이 달라서 각각 잰다
+  items.forEach((it) => { it.w = it.num.offsetWidth; it.h = it.num.offsetHeight; }); // 연도마다 글자 폭이 달라서 각각 잰다
   geo = { W, H, R, cx, cy, narrow, numW: items[0].num.offsetWidth, numH: items[0].num.offsetHeight, liH: items[0].li.offsetHeight };
 }
 
 function readScroll() {
-  const el = scroller();
+  if (wheelMode()) return; // 넓은 화면은 휠이 target을 정한다
+  const el = track;
   const rect = el.getBoundingClientRect();
   const range = el.offsetHeight - innerHeight;
   const t = Math.min(1, Math.max(0, -rect.top / range));
@@ -96,7 +120,7 @@ function readScroll() {
 }
 
 function draw() {
-  const { W, R, cx, cy, narrow, numW, numH } = geo;
+  const { W, R, cx, cy, narrow } = geo;
   const active = Math.round(current);
   const maxScale = narrow ? 1.9 : 2.3;
 
@@ -108,7 +132,7 @@ function draw() {
     const visible = Math.abs(deg) < 100;
 
     const dx = cx + R * Math.cos(th), dy = cy + R * Math.sin(th);
-    dots[i].style.transform = `translate(${dx}px, ${dy}px)`;
+    dots[i].style.transform = `translate(${dx}px, ${dy}px) rotate(${deg}deg)`; // 시계 눈금처럼 호의 바깥쪽을 향하게
     dots[i].style.opacity = visible ? 1 : 0;
     dots[i].classList.toggle('is-on', i === active);
 
@@ -128,7 +152,7 @@ function draw() {
     it.detail.style.opacity = op;
     if (narrow) {
       it.detail.style.left = '0px';
-      it.detail.style.top = `${geo.liH / 2 + (numH * s) / 2 + 12}px`;
+      it.detail.style.top = `${geo.liH / 2 + (it.h * s) / 2 + 12}px`;
       it.detail.style.transform = 'none';
       it.detail.style.width = `${Math.max(160, W - lx - 24)}px`;
     } else {
@@ -151,7 +175,8 @@ function tick() {
 function kick() { readScroll(); if (!raf) raf = requestAnimationFrame(tick); }
 
 function goTo(i) {
-  const el = scroller();
+  if (wheelMode()) { target = i; if (!raf) raf = requestAnimationFrame(tick); return; }
+  const el = track;
   const top = el.getBoundingClientRect().top + scrollY;
   const range = el.offsetHeight - innerHeight;
   scrollTo({ top: top + (i / (N - 1)) * range, behavior: reduce ? 'auto' : 'smooth' });
@@ -159,6 +184,34 @@ function goTo(i) {
 
 addEventListener('scroll', kick, { passive: true });
 addEventListener('resize', () => { measure(); readScroll(); current = target; draw(); });
+
+// 넓은 화면: 히스토리 위에서 굴린 휠만 연도를 돌린다. 끝에 닿으면 페이지가 이어서 내려간다
+const WHEEL_STEP = 220; // 연도 한 칸에 필요한 휠 거리(px)
+let wheelLock = 0, settle = 0;
+historyBox.addEventListener('wheel', (e) => {
+  if (!wheelMode() || e.ctrlKey) return;
+  const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+  const canMove = dy > 0 ? target < N - 1 : target > 0;
+  // 돌리던 중 끝에 닿은 관성 스크롤은 잠깐 막아 페이지가 튀지 않게
+  if (!canMove && performance.now() > wheelLock) return;
+  e.preventDefault();
+  if (canMove) {
+    target = Math.min(N - 1, Math.max(0, target + dy / WHEEL_STEP));
+    wheelLock = performance.now() + 200;
+  }
+  clearTimeout(settle);
+  settle = setTimeout(() => { target = Math.round(target); if (!raf) raf = requestAnimationFrame(tick); }, 140);
+  if (!raf) raf = requestAnimationFrame(tick);
+}, { passive: false });
+
+// 키보드: 히스토리 안에서 위/아래 화살표로 이동
+historyBox.addEventListener('keydown', (e) => {
+  if (!wheelMode() || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+  e.preventDefault();
+  const i = Math.min(N - 1, Math.max(0, Math.round(target) + (e.key === 'ArrowDown' ? 1 : -1)));
+  goTo(i);
+  items[i].li.querySelector('button').focus({ preventScroll: true });
+});
 document.fonts?.ready.then(() => { measure(); draw(); });
 
 measure();
@@ -192,4 +245,15 @@ draw();
   addEventListener('resize', () => movePill(current()));
   document.fonts.ready.then(() => movePill(current()));
   movePill(current());
+})();
+
+// ----- 상단 바: 첫 화면(종이) 위에서는 종이, 그 아래(흰 바탕)에서는 흰색 -----
+(() => {
+  const bar = document.querySelector('.bar');
+  const hero = document.querySelector('.hero');
+  if (!bar || !hero) return;
+  const io = new IntersectionObserver(([e]) => bar.classList.toggle('on-hero', e.isIntersecting), {
+    rootMargin: `-${bar.offsetHeight}px 0px 0px 0px`,
+  });
+  io.observe(hero);
 })();
