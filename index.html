@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>devleeekh Portfolio</title>
+  <meta name="description" content="개발자 devleeekh의 포트폴리오 — 연도별 히스토리, 기술 스택, 프로젝트.">
+  <meta name="theme-color" content="#fcfbf8">
+  <meta property="og:title" content="devleeekh Portfolio">
+  <meta property="og:description" content="개발자 devleeekh의 포트폴리오 — 연도별 히스토리, 기술 스택, 프로젝트.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="preload" href="assets/fonts/chunko-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/kurdis-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="bar">
+    <a class="bar-mark" href="#top">devleeekh</a>
+    <nav class="bar-nav" aria-label="섹션">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. 첫 화면 -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1 class="hero-title">
+          <span class="line"><span>devleeekh</span></span>
+          <span class="line"><span>Portfolio</span></span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- 2. 소개: [사진·소개 | 히스토리] → 기술 스택 -->
+    <section class="block about" id="about">
+      <div class="wrap">
+        <header class="block-head">
+          <span class="block-no">01</span>
+          <h2>About</h2>
+        </header>
+      </div>
+
+      <!-- 넓은 화면: 소개·히스토리가 한 화면에 고정되고, 스크롤은 연도를 돌린다 -->
+      <div class="about-pin" id="aboutPin">
+      <div class="about-screen">
+      <div class="about-main">
+        <!-- TODO: 이름·소개 문구를 본인 내용으로 바꿔주세요 -->
+        <div class="about-profile">
+          <div class="profile-inner">
+            <figure class="photo">
+              <img src="assets/profile.jpg" alt="devleeekh 증명사진" width="1000" height="1286">
+            </figure>
+            <div class="profile-text">
+            <h3 class="profile-name">Kyounghwan Lee</h3>
+            <p class="profile-role">Developer</p>
+            <div class="profile-bio">
+              <p>안녕하세요, 개발자 devleeekh입니다. 사용하는 사람이 편하게 느끼는 화면과, 그 뒤에서 조용히 잘 도는 코드를 만듭니다.</p>
+              <p class="profile-hint">연도를 스크롤하면 지금까지 걸어온 길을 볼 수 있어요.</p>
+            </div>
+            <ul class="profile-links">
+              <li><a class="ulink" href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a class="ulink" href="mailto:hello@devleeekh.example">Email</a></li>
+            </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-history" id="history" aria-label="연도별 히스토리">
+          <div class="history-track" id="historyTrack">
+            <div class="history-stage" id="stage">
+              <div class="arc" id="arc" aria-hidden="true"></div>
+              <ol class="years" id="years"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      </div>
+
+      <div class="wrap stack-row">
+        <div class="stack" id="stack">
+          <header class="sub-head stack-head">
+            <h3>Tech Stack</h3>
+            <div class="stack-filter" role="group" aria-label="숙련도로 보기">
+              <span class="sf-pill" aria-hidden="true"></span>
+              <button type="button" class="sf-btn" data-filter="all" aria-pressed="true">전체 <span class="sf-n"></span></button>
+              <button type="button" class="sf-btn" data-filter="main" aria-pressed="false">주력 <span class="sf-n"></span></button>
+              <button type="button" class="sf-btn" data-filter="try" aria-pressed="false">써 봄 <span class="sf-n"></span></button>
+            </div>
+            <p class="stack-note">점(•)이 붙은 건 실무에서 주로 쓰는 주력 기술, 나머지는 프로젝트에서 다뤄 본 기술이에요.</p>
+          </header>
+          <!-- TODO: 예시 기술입니다. 실제로 쓰는 기술로 바꿔주세요. 새 아이콘: node ~/.claude/skills/design-taste-frontend/scripts/icons.mjs fetch <이름> --out assets/icons --colour -->
+          <div class="stack-grid">
+            <section class="stack-group" aria-labelledby="sg-1">
+              <h4 class="stack-label" id="sg-1"><span>01</span>Frontend</h4>
+              <ul class="stack-list">
+                <li tabindex="0" data-level="main" class="tech st-die" style="--r: -3deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/react.svg" alt="" width="40" height="36"></span><span class="tech-name">React</span></span><span class="tech-used">Project One</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="main" class="tech st-round" style="--r: 4deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/typescript.svg" alt="" width="40" height="40"></span><span class="tech-name">TypeScript</span></span><span class="tech-used">Project One</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="main" class="tech st-poster peel-tr" style="--r: -2deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/nextjs.svg" alt="" width="40" height="40"></span><span class="tech-name">Next.js</span></span><span class="tech-used">Project Two</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="try" class="tech st-dymo is-try" style="--r: 2deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/tailwindcss.svg" alt="" width="40" height="24"></span><span class="tech-name">Tailwind CSS</span></span><span class="lv lv-try">써 봄</span></li>
+              </ul>
+            </section>
+            <section class="stack-group" aria-labelledby="sg-2">
+              <h4 class="stack-label" id="sg-2"><span>02</span>Backend</h4>
+              <ul class="stack-list">
+                <li tabindex="0" data-level="main" class="tech st-cream peel-bl" style="--r: 3deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/nodejs.svg" alt="" width="35" height="40"></span><span class="tech-name">Node.js</span></span><span class="tech-used">Project Two</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="main" class="tech st-pill" style="--r: -4deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/python.svg" alt="" width="40" height="40"></span><span class="tech-name">Python</span></span><span class="tech-used">Project Four</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="try" class="tech st-dymo is-try peel-tr" style="--r: -1.5deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/fastapi.svg" alt="" width="40" height="40"></span><span class="tech-name">FastAPI</span></span><span class="tech-used">Project Four</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech st-round is-try" style="--r: 2.5deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/spring.svg" alt="" width="40" height="40"></span><span class="tech-name">Spring</span></span><span class="tech-used">Project Three</span><span class="lv lv-try">써 봄</span></li>
+              </ul>
+            </section>
+            <section class="stack-group" aria-labelledby="sg-3">
+              <h4 class="stack-label" id="sg-3"><span>03</span>Infra</h4>
+              <ul class="stack-list">
+                <li tabindex="0" data-level="main" class="tech st-poster peel-bl" style="--r: 2deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/git.svg" alt="" width="40" height="40"></span><span class="tech-name">Git</span></span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="main" class="tech st-die" style="--r: -2.5deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/github.svg" alt="" width="40" height="39"></span><span class="tech-name">GitHub</span></span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="try" class="tech st-pill is-try" style="--r: 3.5deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/docker.svg" alt="" width="40" height="29"></span><span class="tech-name">Docker</span></span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech st-cream is-try peel-tr" style="--r: -3deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/aws.svg" alt="" width="40" height="24"></span><span class="tech-name">AWS</span></span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech st-round is-try" style="--r: -1deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/figma.svg" alt="" width="27" height="40"></span><span class="tech-name">Figma</span></span><span class="lv lv-try">써 봄</span></li>
+              </ul>
+            </section>
+            <section class="stack-group" aria-labelledby="sg-4">
+              <h4 class="stack-label" id="sg-4"><span>04</span>Database</h4>
+              <ul class="stack-list">
+                <li tabindex="0" data-level="main" class="tech st-pill" style="--r: -2deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/mysql.svg" alt="" width="40" height="39"></span><span class="tech-name">MySQL</span></span><span class="tech-used">Project Three</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="try" class="tech st-die is-try" style="--r: 3deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/postgres.svg" alt="" width="39" height="40"></span><span class="tech-name">PostgreSQL</span></span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech st-poster is-try peel-tr" style="--r: -3.5deg"><span class="st-face"><span class="tech-ic"><img src="assets/icons/redis.svg" alt="" width="40" height="34"></span><span class="tech-name">Redis</span></span><span class="lv lv-try">써 봄</span></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 프로젝트 -->
+    <section class="block projects" id="projects">
+      <div class="wrap">
+        <header class="block-head">
+          <span class="block-no">02</span>
+          <h2>Projects</h2>
+        </header>
+        <!-- TODO: 프로젝트 내용을 채워주세요 -->
+        <ul class="project-list">
+          <li><a class="project" href="#projects">
+            <span class="p-no">01</span>
+            <span class="p-title">Project One</span>
+            <span class="p-tags">React · TypeScript</span>
+            <span class="p-year">2026</span>
+            <span class="p-arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="project" href="#projects">
+            <span class="p-no">02</span>
+            <span class="p-title">Project Two</span>
+            <span class="p-tags">Next.js · Node</span>
+            <span class="p-year">2025</span>
+            <span class="p-arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="project" href="#projects">
+            <span class="p-no">03</span>
+            <span class="p-title">Project Three</span>
+            <span class="p-tags">Spring · MySQL</span>
+            <span class="p-year">2024</span>
+            <span class="p-arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="project" href="#projects">
+            <span class="p-no">04</span>
+            <span class="p-title">Project Four</span>
+            <span class="p-tags">Python · FastAPI</span>
+            <span class="p-year">2023</span>
+            <span class="p-arrow" aria-hidden="true">→</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 devleeekh</span>
+      <a class="ulink" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="main.js?v=7"></script>
+</body>
+</html>
