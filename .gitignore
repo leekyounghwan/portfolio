@@ -1,3 +1,9 @@
 .claude/settings.local.json
 shots/
 .taste-skill/
+
+# 사진 원본 (웹용 .jpg 사본만 올린다)
+assets/gallery/*.jpeg
+
+# macOS 폴더 정보 파일
+.DS_Store

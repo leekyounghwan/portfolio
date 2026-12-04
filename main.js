@@ -17,16 +17,16 @@ const HISTORY = [
   { title: '미국-캐나다 어학연수', desc: '샌디에고-토론토' },
   { year: '2025', title: '', desc: '' },
   { title: '복학', desc: '' },
-  { title: '프로젝트', desc: '포토부스 프로그램 구현' },
-  { title: '프로젝트', desc: '여행 SNS 앱 구현' },
+  { title: '포토부스 프로그램', desc: '촬영부터 결과물까지 이어지는 포토부스 프로그램 구현' },
+  { title: '여행 SNS 앱', desc: '여행 경험을 기록하고 공유하는 SNS 앱 구현' },
   { year: '2026', title: '', desc: '' },
   { title: '컴퓨터소프트웨어과 학회장', desc: '' },
   { title: '학회연합회 부학연장', desc: '' },
-  { title: '프로젝트', desc: '포토부스 프로그램 구현' },
-  { title: '프로젝트', desc: '학습 몰입도 분석 및 실시간 행동 교정 솔루션 개발' },
+  { title: '포토부스 프로그램 고도화', desc: '2025년에 만든 포토부스 프로그램을 다듬고 기능을 넓힌 후속 작업' },
+  { title: '학습 몰입도 분석 솔루션', desc: '학습 중 몰입도를 분석하고 실시간으로 행동을 교정해 주는 솔루션 개발' },
   { title: '해외봉사', desc: '말레이시아 쿠알라룸푸르 난민학교' },
-  { title: '프로젝트', desc: '관계 맞춤형 AI 미션 기반 관계 유지 앱 개발' },
-  { title: '프로젝트', desc: '여행 계획화 및 여행 아카이브 웹 개발' },
+  { title: 'AI 관계 유지 앱', desc: '관계에 맞춘 AI 미션으로 소중한 사이를 이어 가는 앱 개발' },
+  { title: '여행 계획·아카이브 웹', desc: '여행 계획을 세우고 다녀온 여행을 한곳에 모아 두는 웹 개발' },
 
 ];
 
@@ -256,4 +256,32 @@ draw();
     rootMargin: `-${bar.offsetHeight}px 0px 0px 0px`,
   });
   io.observe(hero);
+})();
+
+// ----- 사진 띠: 한 벌을 복제해 이어 붙여 끊김 없이 흐르게 -----
+(() => {
+  const track = document.querySelector('.gallery-track');
+  if (!track) return;
+  // 아직 없는 사진은 빈 둥근 칸으로 남긴다
+  const dropIfMissing = (img) => {
+    if (img.complete && !img.naturalWidth) img.remove();
+    else img.addEventListener('error', () => img.remove(), { once: true });
+  };
+  track.querySelectorAll('img').forEach(dropIfMissing);
+  const originals = [...track.children];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    originals.forEach((li) => {
+      const copy = li.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelector('img')?.setAttribute('alt', '');
+      const img = copy.querySelector('img');
+      if (img) dropIfMissing(img);
+      track.appendChild(copy);
+    });
+  }
+  // 사진 수와 상관없이 같은 속도(초당 약 70px)로 흐르게
+  const SPEED = 70;
+  const setDur = () => track.style.setProperty('--gallery-dur', `${track.scrollWidth / 2 / SPEED}s`);
+  setDur();
+  addEventListener('resize', setDur);
 })();
