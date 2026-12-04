@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
   <link rel="preload" href="assets/fonts/chunko-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/kurdis-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -206,44 +206,115 @@
       </div>
     </section>
 
-    <!-- 4. 프로젝트 -->
+    <!-- 4. 프로젝트: Apps(폰 목업) → Webs(맥북 목업) -->
+    <!-- 두 칸 모두 배경색 패널. Apps 는 왼쪽 글 · 오른쪽 목업(다음 화면은 숨김), Webs 는 반대(왼쪽 목업 · 오른쪽 글, 다음 화면도 왼쪽). 목업 안에 지금 프로젝트 화면, 오른쪽에 다음 프로젝트 화면만 놓여 있다.
+         옆으로 밀거나(드래그·스와이프) 오른쪽 화면/화살표를 누르면 다음 화면이 목업 안으로 들어간다.
+         프로젝트를 늘리려면 ps-text 와 ps-screen 을 같은 순서로 한 쌍씩 추가하면 됩니다. -->
     <section class="block projects" id="projects">
       <div class="wrap">
         <header class="block-head">
           <span class="block-no">02</span>
           <h2>Projects</h2>
         </header>
-        <!-- TODO: 프로젝트 내용을 채워주세요 -->
-        <ul class="project-list">
-          <li><a class="project" href="#projects">
-            <span class="p-no">01</span>
-            <span class="p-title">Project One</span>
-            <span class="p-tags">React · TypeScript</span>
-            <span class="p-year">2026</span>
-            <span class="p-arrow" aria-hidden="true">→</span>
-          </a></li>
-          <li><a class="project" href="#projects">
-            <span class="p-no">02</span>
-            <span class="p-title">Project Two</span>
-            <span class="p-tags">Next.js · Node</span>
-            <span class="p-year">2025</span>
-            <span class="p-arrow" aria-hidden="true">→</span>
-          </a></li>
-          <li><a class="project" href="#projects">
-            <span class="p-no">03</span>
-            <span class="p-title">Project Three</span>
-            <span class="p-tags">Spring · MySQL</span>
-            <span class="p-year">2024</span>
-            <span class="p-arrow" aria-hidden="true">→</span>
-          </a></li>
-          <li><a class="project" href="#projects">
-            <span class="p-no">04</span>
-            <span class="p-title">Project Four</span>
-            <span class="p-tags">Python · FastAPI</span>
-            <span class="p-year">2023</span>
-            <span class="p-arrow" aria-hidden="true">→</span>
-          </a></li>
-        </ul>
+
+
+        <!-- Apps — TODO: 화면 사진을 assets/projects/ 에 넣고 src 를 바꿔주세요 (세로 1206×2622 비율, .png/.jpg/.webp 아무거나) -->
+        <div class="pgroup" id="apps">
+          <div class="pshow" data-device="phone" data-peek="none" aria-roledescription="슬라이드" aria-label="앱 프로젝트">
+            <div class="ps-info">
+              <header class="ps-head">
+                <h3>Apps</h3>
+                <p class="ps-count"><span class="ps-now">01</span> / <span class="ps-total">02</span></p>
+              </header>
+              <!-- 프로젝트마다 이름 · 한 줄 소개 · 소개 글 · 기간/역할/기술 -->
+              <ul class="ps-texts" aria-live="polite">
+                  <li class="ps-text is-current">
+                    <h4 class="ps-title">AI 관계 유지 앱</h4>
+                    <p class="ps-sum">관계에 맞춘 AI 미션으로 소중한 사이를 이어 가는 앱.</p>
+                    <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
+                    <dl class="ps-meta">
+                      <div><dt>기간</dt><dd>2026</dd></div>
+                      <div><dt>역할</dt><dd>적어 주세요</dd></div>
+                      <div><dt>기술</dt><dd>적어 주세요</dd></div>
+                    </dl>
+                  </li>
+                  <li class="ps-text">
+                    <h4 class="ps-title">여행 SNS 앱</h4>
+                    <p class="ps-sum">여행 경험을 기록하고 공유하는 SNS 앱.</p>
+                    <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
+                    <dl class="ps-meta">
+                      <div><dt>기간</dt><dd>2025</dd></div>
+                      <div><dt>역할</dt><dd>적어 주세요</dd></div>
+                      <div><dt>기술</dt><dd>적어 주세요</dd></div>
+                    </dl>
+                  </li>
+              </ul>
+              <div class="ps-nav">
+                <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 앱">←</button>
+                <button type="button" class="ps-btn" data-dir="1" aria-label="다음 앱">→</button>
+              </div>
+            </div>
+            <div class="ps-stage">
+              <div class="device phone">
+                <img class="device-frame" src="assets/mockup/phone-frame.png" alt="" width="900" height="1860">
+                <ul class="ps-screens">
+                  <li class="ps-screen is-current"><img src="assets/projects/app-1-01.svg" alt="AI 관계 유지 앱 화면" width="1206" height="2622" draggable="false"></li>
+                  <li class="ps-screen is-next"><img src="assets/projects/app-2-01.svg" alt="여행 SNS 앱 화면" width="1206" height="2622" draggable="false"></li>
+                </ul>
+                <img class="device-over" src="assets/mockup/phone-island.png" alt="" width="258" height="75">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Webs — TODO: 화면 캡처를 assets/projects/ 에 넣고 src 를 바꿔주세요 (가로 1728×1100 비율, 16인치 맥북 화면). 두 번째 웹의 이름·소개도 -->
+        <div class="pgroup" id="webs">
+          <div class="pshow" data-device="laptop" data-peek="left" aria-roledescription="슬라이드" aria-label="웹 프로젝트">
+            <div class="ps-info">
+              <header class="ps-head">
+                <h3>Webs</h3>
+                <p class="ps-count"><span class="ps-now">01</span> / <span class="ps-total">02</span></p>
+              </header>
+              <!-- 프로젝트마다 이름 · 한 줄 소개 · 소개 글 · 기간/역할/기술 -->
+              <ul class="ps-texts" aria-live="polite">
+                  <li class="ps-text is-current">
+                    <h4 class="ps-title">여행 계획·아카이브 웹</h4>
+                    <p class="ps-sum">여행 계획을 세우고 다녀온 여행을 한곳에 모아 두는 웹.</p>
+                    <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
+                    <dl class="ps-meta">
+                      <div><dt>기간</dt><dd>2026</dd></div>
+                      <div><dt>역할</dt><dd>적어 주세요</dd></div>
+                      <div><dt>기술</dt><dd>적어 주세요</dd></div>
+                    </dl>
+                  </li>
+                  <li class="ps-text">
+                    <h4 class="ps-title">웹 프로젝트 2</h4>
+                    <p class="ps-sum">한 줄 소개를 적어 주세요.</p>
+                    <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
+                    <dl class="ps-meta">
+                      <div><dt>기간</dt><dd>2025</dd></div>
+                      <div><dt>역할</dt><dd>적어 주세요</dd></div>
+                      <div><dt>기술</dt><dd>적어 주세요</dd></div>
+                    </dl>
+                  </li>
+              </ul>
+              <div class="ps-nav">
+                <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 웹">←</button>
+                <button type="button" class="ps-btn" data-dir="1" aria-label="다음 웹">→</button>
+              </div>
+            </div>
+            <div class="ps-stage">
+              <div class="device laptop">
+                <img class="device-frame" src="assets/mockup/laptop-frame.png" alt="" width="1600" height="1116">
+                <ul class="ps-screens">
+                  <li class="ps-screen is-current"><img src="assets/projects/web-1-01.svg" alt="여행 계획·아카이브 웹 화면" width="1728" height="1100" draggable="false"></li>
+                  <li class="ps-screen is-next"><img src="assets/projects/web-2-01.svg" alt="웹 프로젝트 2 화면" width="1728" height="1100" draggable="false"></li>
+                </ul>
+                <img class="device-over" src="assets/mockup/laptop-notch.png" alt="" width="163" height="29">
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -255,6 +326,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=12"></script>
+  <script src="main.js?v=15"></script>
 </body>
 </html>

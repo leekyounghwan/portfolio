@@ -285,3 +285,77 @@ draw();
   setDur();
   addEventListener('resize', setDur);
 })();
+
+// ----- 프로젝트(Apps·Webs): 다음 화면이 목업 안으로 밀려 들어간다 -----
+document.querySelectorAll('.pshow').forEach((root) => {
+  const screens = [...root.querySelectorAll('.ps-screen')];
+  const texts = [...root.querySelectorAll('.ps-text')];
+  const stage = root.querySelector('.ps-stage');
+  const now = root.querySelector('.ps-now');
+  const n = screens.length;
+  const pad = (v) => String(v).padStart(2, '0');
+  root.querySelector('.ps-total').textContent = pad(n);
+  if (n < 2) { root.querySelector('.ps-nav').hidden = true; return; }
+
+  let cur = 0;
+  const STATES = ['is-current', 'is-next', 'is-gone', 'no-anim'];
+
+  function show(to, dir) {
+    const from = cur;
+    cur = (to + n) % n;
+    const next = (cur + 1) % n;
+    screens.forEach((el, i) => {
+      const was = el.className;
+      el.classList.remove(...STATES);
+      if (i === cur) el.classList.add('is-current');
+      else if (i === from) {
+        // 나가던 화면: 앞으로 넘길 땐 폰 안에서 사라진 뒤, 다음 차례면 오른쪽에 다시 놓인다
+        if (dir > 0) {
+          el.classList.add('is-gone');
+          if (i === next) setTimeout(() => {
+            if (!el.classList.contains('is-gone')) return;
+            el.classList.add('no-anim'); el.classList.remove('is-gone');
+            void el.offsetWidth;
+            el.classList.remove('no-anim'); el.classList.add('is-next');
+          }, 520);
+        } else if (i === next) el.classList.add('is-next');
+      } else if (i === next) el.classList.add('is-next');
+      el.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+      if (dir < 0 && i === cur && /is-gone|^ps-screen$/.test(was.replace(' no-anim', '').trim())) {
+        // 뒤로 갈 때 들어오는 화면은 폰 안에서 그대로 나타난다
+        el.classList.add('no-anim'); el.classList.add('is-gone');
+        void el.offsetWidth;
+        el.classList.remove('no-anim', 'is-gone');
+      }
+    });
+    texts.forEach((t, i) => t.classList.toggle('is-current', i === cur));
+    now.textContent = pad(cur + 1);
+  }
+  show(0, 0);
+
+  root.querySelectorAll('.ps-btn').forEach((b) => b.addEventListener('click', () => show(cur + +b.dataset.dir, +b.dataset.dir)));
+  // 오른쪽에 놓인 화면을 누르면 그 화면이 들어온다
+  screens.forEach((el, i) => el.addEventListener('click', () => {
+    if (!moved && el.classList.contains('is-next')) show(i, 1);
+  }));
+
+  // 옆으로 밀기: 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전
+  let x0 = null, moved = false;
+  stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; moved = false; stage.classList.add('is-dragging'); });
+  addEventListener('pointermove', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 6) moved = true; });
+  addEventListener('pointerup', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null; stage.classList.remove('is-dragging');
+    // 다음 화면이 놓인 쪽에서 목업 쪽으로 밀면 다음 (Webs 는 왼쪽 → 오른쪽으로 밀기)
+    const d = (dx < 0 ? 1 : -1) * (root.dataset.peek === 'left' ? -1 : 1);
+    if (Math.abs(dx) > 40) show(cur + d, d);
+    setTimeout(() => { moved = false; }, 0);
+  });
+  addEventListener('pointercancel', () => { x0 = null; stage.classList.remove('is-dragging'); });
+
+  // 키보드: 슬라이드 안에서 좌우 화살표
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, -1); }
+  });
+});
