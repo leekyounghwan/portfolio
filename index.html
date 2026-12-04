@@ -9,14 +9,12 @@
   <meta property="og:title" content="devleeekh Portfolio">
   <meta property="og:description" content="개발자 devleeekh의 포트폴리오 — 연도별 히스토리, 기술 스택, 프로젝트.">
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="preload" href="assets/fonts/gc-rota-pro-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/chunko-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/kurdis-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=45">
+  <link rel="stylesheet" href="style.css?v=57">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -26,6 +24,7 @@
     <nav class="bar-nav" aria-label="섹션">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -62,11 +61,11 @@
             <h3 class="profile-name">Kyounghwan Lee</h3>
             <p class="profile-role">DevOps Junior Developer</p>
             <div class="profile-bio">
-              <p>안녕하세요<br> 디자인을 좋아하는 DevOps 주니어 개발자 이경환 입니다.</p>
+              <p>안녕하세요<br> 디자인을 좋아하는 DevOps 주니어 개발자 <strong class="bio-name">이경환</strong> 입니다.</p>
             </div>
             <ul class="profile-links">
-              <li><a class="ulink" href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
-              <li><a class="ulink" href="mailto:hello@devleeekh.example">Email</a></li>
+              <li><a class="ulink" href="https://github.com/leekyounghwan" target="_blank" rel="noopener">GitHub</a></li>
+              <li><button type="button" class="ulink copy-mail" data-copy="devleeekh@gmail.com" aria-label="이메일 주소 복사: devleeekh@gmail.com">Email</button><span class="copy-note" role="status" aria-live="polite"></span></li>
             </ul>
             </div>
           </div>
@@ -95,7 +94,8 @@
               <button type="button" class="sf-btn" data-filter="try" aria-pressed="false">써 봄 <span class="sf-n"></span></button>
             </div>
           </header>
-          <!-- TODO: 예시 기술입니다. 실제로 쓰는 기술로 바꿔주세요. 새 아이콘: node ~/.claude/skills/design-taste-frontend/scripts/icons.mjs fetch <이름> --out assets/icons --colour -->
+          
+<!-- 프로젝트(HA‘WE·Tripic·TripCanvas·Watchman·Pik-cha)에서 실제로 쓴 기술. 주력: 기존 판단 유지 + 두 프로젝트 이상에서 쓴 것 -->
           <div class="stack-grid">
             <section class="stack-group" aria-labelledby="sg-1">
               <h4 class="stack-label" id="sg-1"><span>01</span>Frontend</h4>
@@ -103,40 +103,60 @@
                 <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/react.svg" alt="" width="40" height="36"></span><span class="tech-name">React</span><span class="lv lv-main">주력</span></li>
                 <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/typescript.svg" alt="" width="40" height="40"></span><span class="tech-name">TypeScript</span><span class="lv lv-main">주력</span></li>
                 <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/nextjs.svg" alt="" width="40" height="40"></span><span class="tech-name">Next.js</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/javascript.svg" alt="" width="40" height="40"></span><span class="tech-name">JavaScript</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/html5.svg" alt="" width="28" height="40"></span><span class="tech-name">HTML</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/css.svg" alt="" width="40" height="40"></span><span class="tech-name">CSS</span><span class="lv lv-main">주력</span></li>
                 <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/tailwindcss.svg" alt="" width="40" height="24"></span><span class="tech-name">Tailwind CSS</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/threejs.svg" alt="" width="40" height="40"></span><span class="tech-name">Three.js</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/d3.svg" alt="" width="40" height="38"></span><span class="tech-name">D3.js</span><span class="lv lv-try">써 봄</span></li>
               </ul>
             </section>
             <section class="stack-group" aria-labelledby="sg-2">
-              <h4 class="stack-label" id="sg-2"><span>02</span>Backend</h4>
+              <h4 class="stack-label" id="sg-2"><span>02</span>Mobile</h4>
               <ul class="stack-list">
-                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/nodejs.svg" alt="" width="35" height="40"></span><span class="tech-name">Node.js</span><span class="lv lv-main">주력</span></li>
-                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/python.svg" alt="" width="40" height="40"></span><span class="tech-name">Python</span><span class="lv lv-main">주력</span></li>
-                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/fastapi.svg" alt="" width="40" height="40"></span><span class="tech-name">FastAPI</span><span class="lv lv-try">써 봄</span></li>
-                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/spring.svg" alt="" width="40" height="40"></span><span class="tech-name">Spring</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/flutter.svg" alt="" width="36" height="40"></span><span class="tech-name">Flutter</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/dart.svg" alt="" width="40" height="40"></span><span class="tech-name">Dart</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/swift.svg" alt="" width="40" height="40"></span><span class="tech-name">SwiftUI</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/kotlin.svg" alt="" width="40" height="40"></span><span class="tech-name">Kotlin</span><span class="lv lv-try">써 봄</span></li>
               </ul>
             </section>
             <section class="stack-group" aria-labelledby="sg-3">
-              <h4 class="stack-label" id="sg-3"><span>03</span>Infra</h4>
+              <h4 class="stack-label" id="sg-3"><span>03</span>Backend</h4>
               <ul class="stack-list">
-                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/git.svg" alt="" width="40" height="40"></span><span class="tech-name">Git</span><span class="lv lv-main">주력</span></li>
-                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/github.svg" alt="" width="40" height="39"></span><span class="tech-name">GitHub</span><span class="lv lv-main">주력</span></li>
-                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/docker.svg" alt="" width="40" height="29"></span><span class="tech-name">Docker</span><span class="lv lv-try">써 봄</span></li>
-                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/aws.svg" alt="" width="40" height="24"></span><span class="tech-name">AWS</span><span class="lv lv-try">써 봄</span></li>
-                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/figma.svg" alt="" width="27" height="40"></span><span class="tech-name">Figma</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/python.svg" alt="" width="40" height="40"></span><span class="tech-name">Python</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/fastapi.svg" alt="" width="40" height="40"></span><span class="tech-name">FastAPI</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/spring.svg" alt="" width="40" height="40"></span><span class="tech-name">Spring Boot</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/firebase.svg" alt="" width="32" height="40"></span><span class="tech-name">Firebase</span><span class="lv lv-try">써 봄</span></li>
               </ul>
             </section>
             <section class="stack-group" aria-labelledby="sg-4">
-              <h4 class="stack-label" id="sg-4"><span>04</span>Database</h4>
+              <h4 class="stack-label" id="sg-4"><span>04</span>Infra</h4>
+              <ul class="stack-list">
+                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/git.svg" alt="" width="40" height="40"></span><span class="tech-name">Git</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/github.svg" alt="" width="40" height="39"></span><span class="tech-name">GitHub</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/aws.svg" alt="" width="40" height="24"></span><span class="tech-name">AWS</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/docker.svg" alt="" width="40" height="29"></span><span class="tech-name">Docker</span><span class="lv lv-try">써 봄</span></li>
+              </ul>
+            </section>
+            <section class="stack-group" aria-labelledby="sg-5">
+              <h4 class="stack-label" id="sg-5"><span>05</span>Database</h4>
               <ul class="stack-list">
                 <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/mysql.svg" alt="" width="40" height="39"></span><span class="tech-name">MySQL</span><span class="lv lv-main">주력</span></li>
-                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/postgres.svg" alt="" width="39" height="40"></span><span class="tech-name">PostgreSQL</span><span class="lv lv-try">써 봄</span></li>
-                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/redis.svg" alt="" width="40" height="34"></span><span class="tech-name">Redis</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/dynamodb.svg" alt="" width="40" height="40"></span><span class="tech-name">DynamoDB</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/sqlite.svg" alt="" width="40" height="40"></span><span class="tech-name">SQLite</span><span class="lv lv-try">써 봄</span></li>
+              </ul>
+            </section>
+            <section class="stack-group" aria-labelledby="sg-6">
+              <h4 class="stack-label" id="sg-6"><span>06</span>AI · API</h4>
+              <ul class="stack-list">
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/mediapipe.svg" alt="" width="40" height="40"></span><span class="tech-name">MediaPipe</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/bedrock.svg" alt="" width="40" height="40"></span><span class="tech-name">Bedrock</span><span class="lv lv-try">써 봄</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/googlemaps.svg" alt="" width="28" height="40"></span><span class="tech-name">Google Maps</span><span class="lv lv-try">써 봄</span></li>
               </ul>
             </section>
           </div>
         </div>
 
-        <!-- TODO: 예시 자격증입니다. 실제 자격증으로 바꾸거나 줄을 지워주세요 -->
         <div class="certs" id="certs">
           <header class="sub-head certs-head">
             <h3>Certificates</h3>
@@ -177,8 +197,24 @@
           </ul>
         </div>
       </div>
-      <!-- 나를 보여 주는 사진들: 왼쪽으로 천천히 흐르고, 끝나면 첫 장이 이어서 나온다 -->
-      <!-- 순서는 이 줄 순서대로. 칸 높이는 같고 폭은 사진·영상 비율을 따른다(width/height 값). 사진은 높이 720px로 줄인 .jpg, 영상은 HEVC 원본 + H.264(.web.mp4) 대체본. TODO: alt 에 사진 설명 -->
+
+      <!-- 수상·선정: 기술 스택·자격증 아래 한 줄 전체 -->
+      <div class="wrap awards" id="awards">
+        <header class="sub-head awards-head">
+          <h3>Awards &amp; Honors</h3>
+        </header>
+        <ul class="cert-list award-list">
+          <li class="cert award">
+            <span class="cert-date">2026</span>
+            <span class="cert-title"><span class="cert-name">AI 챌린지 부문 수상 — HA‘WE 논문</span><span class="cert-org">KAICTS 학술대회</span></span>
+          </li>
+          <li class="cert award">
+            <span class="cert-date">2025</span>
+            <span class="cert-title"><span class="cert-name">학생 창업유망팀 300+ 경진대회 성장트랙 선정</span><span class="cert-org">교육부</span></span>
+          </li>
+        </ul>
+      </div>
+
       <div class="gallery" aria-label="사진">
         <ul class="gallery-track">
           <li class="gallery-item"><img src="assets/gallery/photo-01.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"></li>
@@ -206,10 +242,6 @@
       </div>
     </section>
 
-    <!-- 4. 프로젝트: Apps(폰 목업) → Webs(맥북 목업) -->
-    <!-- 두 칸 모두 배경색 패널. Apps 는 왼쪽 글 · 오른쪽 목업(다음 화면은 숨김), Webs 는 반대(왼쪽 목업 · 오른쪽 글, 다음 화면은 숨김). 목업 안에 지금 프로젝트 화면만 보인다.
-         옆으로 밀거나(드래그·스와이프) 화살표를 누르면 다음 화면이 목업 안으로 들어간다.
-         프로젝트를 늘리려면 ps-text 와 ps-screen 을 같은 순서로 한 쌍씩 추가하면 됩니다. -->
     <section class="block projects" id="projects">
       <div class="wrap">
         <header class="block-head">
@@ -217,8 +249,6 @@
           <h2>Projects</h2>
         </header>
 
-
-        <!-- Apps — TODO: 화면 사진을 assets/projects/ 에 넣고 src 를 바꿔주세요 (세로 1206×2622 비율, .png/.jpg/.webp 아무거나) -->
         <div class="pgroup" id="apps">
           <div class="pshow" data-device="phone" data-peek="none" aria-roledescription="슬라이드" aria-label="앱 프로젝트">
             <div class="ps-info">
@@ -226,7 +256,7 @@
                 <h3>Apps</h3>
                 <p class="ps-count"><span class="ps-now">01</span> / <span class="ps-total">02</span></p>
               </header>
-              <!-- 프로젝트마다 이름 · 한 줄 소개 · 소개 글 · 기간/역할/기술. data-slug 는 자세히 보기 페이지(project.html?p=…)의 이름이고, project-data.js 의 slug 와 같아야 한다 -->
+              
               <ul class="ps-texts" aria-live="polite">
                   <li class="ps-text is-current" data-slug="hawe">
                     <h4 class="ps-title">AI 관계 유지 앱</h4>
@@ -234,33 +264,49 @@
                     <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
                     <dl class="ps-meta">
                       <div><dt>기간</dt><dd>2026</dd></div>
-                      <div><dt>역할</dt><dd>적어 주세요</dd></div>
-                      <div><dt>기술</dt><dd>적어 주세요</dd></div>
+                      <div><dt>역할</dt><dd>PM·프론트엔드</dd></div>
+                      <div><dt>기술</dt><dd>SwiftUI · Kotlin · Spring Boot · AWS</dd></div>
                     </dl>
                   </li>
-                  <li class="ps-text" data-slug="travel-sns">
-                    <h4 class="ps-title">여행 SNS 앱</h4>
-                    <p class="ps-sum">여행 경험을 기록하고 공유하는 SNS 앱.</p>
-                    <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
+                  <li class="ps-text" data-slug="tripic">
+                    <h4 class="ps-title">Tripic</h4>
+                    <p class="ps-sum">여행의 계획부터 이동 경로 기록, 공유까지 한 번에 하는 여행 SNS 앱.</p>
+                    <p class="ps-desc">여행 중 이동 경로를 지도 위에 실시간으로 그리고, 찍은 사진을 그 자리에 남깁니다. 다녀온 여행은 피드로 공유하고, 다음 여행은 친구와 함께 계획합니다.</p>
                     <dl class="ps-meta">
                       <div><dt>기간</dt><dd>2025</dd></div>
-                      <div><dt>역할</dt><dd>적어 주세요</dd></div>
-                      <div><dt>기술</dt><dd>적어 주세요</dd></div>
+                      <div><dt>역할</dt><dd>PM·프론트엔드</dd></div>
+                      <div><dt>기술</dt><dd>Flutter · Firebase · Google Maps</dd></div>
                     </dl>
                   </li>
               </ul>
               <div class="ps-nav">
-                <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 앱">←</button>
-                <button type="button" class="ps-btn" data-dir="1" aria-label="다음 앱">→</button>
+                <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 프로젝트" data-tip="이전 프로젝트">←</button>
+                <button type="button" class="ps-btn" data-dir="1" aria-label="다음 프로젝트" data-tip="다음 프로젝트">→</button>
                 <a class="ps-link ps-more" href="project.html?p=hawe">자세히 보기 <span aria-hidden="true">→</span></a>
               </div>
             </div>
             <div class="ps-stage">
               <div class="device phone">
+                <button type="button" class="pg-btn pg-prev" data-step="-1" aria-label="이전 화면" data-tip="이전 화면">←</button>
+                <button type="button" class="pg-btn pg-next" data-step="1" aria-label="다음 화면" data-tip="다음 화면">→</button>
                 <img class="device-frame" src="assets/mockup/phone-frame.png" alt="" width="900" height="1860">
                 <ul class="ps-screens">
-                  <li class="ps-screen is-current"><img src="assets/projects/app-1-01.svg" alt="AI 관계 유지 앱 화면" width="1206" height="2622" draggable="false"></li>
-                  <li class="ps-screen is-next"><img src="assets/projects/app-2-01.svg" alt="여행 SNS 앱 화면" width="1206" height="2622" draggable="false"></li>
+                  <li class="ps-screen is-current">
+                    <img src="assets/projects/hawe-0.png" alt="HA‘WE 앱 시작 화면" width="390" height="844" draggable="false">
+                    <img src="assets/projects/hawe-1.png" alt="HA‘WE 앱 그룹 만들기" width="390" height="844" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/hawe-2.png" alt="HA‘WE 앱 내 그룹" width="390" height="844" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/hawe-3.png" alt="HA‘WE 앱 오늘의 그림 그리기" width="390" height="844" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/hawe-4.png" alt="HA‘WE 앱 우리의 기록 달력" width="390" height="844" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/hawe-5.png" alt="HA‘WE 앱 그림 모아보기" width="390" height="844" draggable="false" loading="lazy" decoding="async">
+                  </li>
+                  <li class="ps-screen is-next">
+                    <img src="assets/projects/tripic-0.png" alt="Tripic 앱 홈 피드" width="393" height="852" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/tripic-1.png" alt="Tripic 앱 게시물의 이동 경로" width="393" height="852" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/tripic-2.png" alt="Tripic 앱 경로 위 사진 핀" width="393" height="852" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/tripic-3.png" alt="Tripic 앱 여행 계획 목록" width="393" height="852" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/tripic-4.png" alt="Tripic 앱 여행 계획 만들기" width="393" height="852" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/tripic-5.png" alt="Tripic 앱 국가 설정" width="393" height="852" draggable="false" loading="lazy" decoding="async">
+                  </li>
                 </ul>
                 <img class="device-over" src="assets/mockup/phone-island.png" alt="" width="258" height="75">
               </div>
@@ -268,7 +314,6 @@
           </div>
         </div>
 
-        <!-- Webs — TODO: 화면 캡처를 assets/projects/ 에 넣고 src 를 바꿔주세요 (가로 1728×1100 비율, 16인치 맥북 화면). 두 번째 웹의 이름·소개도 -->
         <div class="pgroup" id="webs">
           <div class="pshow" data-device="laptop" data-peek="left" aria-roledescription="슬라이드" aria-label="웹 프로젝트">
             <div class="ps-info">
@@ -276,41 +321,74 @@
                 <h3>Webs</h3>
                 <p class="ps-count"><span class="ps-now">01</span> / <span class="ps-total">02</span></p>
               </header>
-              <!-- 프로젝트마다 이름 · 한 줄 소개 · 소개 글 · 기간/역할/기술. data-slug 는 자세히 보기 페이지(project.html?p=…)의 이름이고, project-data.js 의 slug 와 같아야 한다 -->
+          
               <ul class="ps-texts" aria-live="polite">
-                  <li class="ps-text is-current" data-slug="trip-archive">
-                    <h4 class="ps-title">여행 계획·아카이브 웹</h4>
-                    <p class="ps-sum">여행 계획을 세우고 다녀온 여행을 한곳에 모아 두는 웹.</p>
-                    <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
+                  <li class="ps-text is-current" data-slug="tripcanvas">
+                    <h4 class="ps-title">TripCanvas</h4>
+                    <p class="ps-sum">세운 여행 계획을 한곳에 정리해 주는 웹 서비스.</p>
+                    <p class="ps-desc">항공편, 숙소, 일정·장소, 준비물, 예약 바우처, 예상 비용을 여행마다 탭으로 나눠 정리합니다. 다녀온 여행은 연도와 나라별 보관함에 쌓입니다.</p>
+                    <dl class="ps-meta">
+                      <div><dt>기간</dt><dd>2026</dd></div>
+                      <div><dt>역할</dt><dd>개인 프로젝트 · 풀스택</dd></div>
+                      <div><dt>기술</dt><dd>Next.js · TypeScript · SQLite · Tailwind CSS</dd></div>
+                    </dl>
+                  </li>
+                  <li class="ps-text" data-slug="watchman">
+                    <h4 class="ps-title">Watchman</h4>
+                    <p class="ps-sum">브라우저 카메라로 공부 중 집중 상태를 살펴 주는 서비스.</p>
+                    <p class="ps-desc">고개 방향과 자리 비움을 실시간으로 감지해 딴짓을 알려 주고, 세션별·주간 집중 통계와 스터디 그룹을 제공합니다. 영상은 서버로 보내지 않고 브라우저 안에서만 분석합니다.</p>
                     <dl class="ps-meta">
                       <div><dt>기간</dt><dd>2026</dd></div>
                       <div><dt>역할</dt><dd>적어 주세요</dd></div>
-                      <div><dt>기술</dt><dd>적어 주세요</dd></div>
+                      <div><dt>기술</dt><dd>HTML · CSS · JavaScript · MediaPipe</dd></div>
                     </dl>
                   </li>
-                  <li class="ps-text" data-slug="web-2">
-                    <h4 class="ps-title">웹 프로젝트 2</h4>
+                  <li class="ps-text" data-slug="pikcha">
+                    <h4 class="ps-title">Pik-cha</h4>
                     <p class="ps-sum">한 줄 소개를 적어 주세요.</p>
                     <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
                     <dl class="ps-meta">
-                      <div><dt>기간</dt><dd>2025</dd></div>
+                      <div><dt>기간</dt><dd>적어 주세요</dd></div>
                       <div><dt>역할</dt><dd>적어 주세요</dd></div>
                       <div><dt>기술</dt><dd>적어 주세요</dd></div>
                     </dl>
                   </li>
               </ul>
               <div class="ps-nav">
-                <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 웹">←</button>
-                <button type="button" class="ps-btn" data-dir="1" aria-label="다음 웹">→</button>
-                <a class="ps-link ps-more" href="project.html?p=trip-archive">자세히 보기 <span aria-hidden="true">→</span></a>
+                <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 프로젝트" data-tip="이전 프로젝트">←</button>
+                <button type="button" class="ps-btn" data-dir="1" aria-label="다음 프로젝트" data-tip="다음 프로젝트">→</button>
+                <a class="ps-link ps-more" href="project.html?p=tripcanvas">자세히 보기 <span aria-hidden="true">→</span></a>
               </div>
             </div>
             <div class="ps-stage">
               <div class="device laptop">
+                <button type="button" class="pg-btn pg-prev" data-step="-1" aria-label="이전 화면" data-tip="이전 화면">←</button>
+                <button type="button" class="pg-btn pg-next" data-step="1" aria-label="다음 화면" data-tip="다음 화면">→</button>
                 <img class="device-frame" src="assets/mockup/laptop-frame.png" alt="" width="1600" height="1116">
                 <ul class="ps-screens">
-                  <li class="ps-screen is-current"><img src="assets/projects/web-1-01.svg" alt="여행 계획·아카이브 웹 화면" width="1728" height="1100" draggable="false"></li>
-                  <li class="ps-screen is-next"><img src="assets/projects/web-2-01.svg" alt="웹 프로젝트 2 화면" width="1728" height="1100" draggable="false"></li>
+                  <!-- TODO: 화면 사진을 assets/projects/ 에 넣고 src 를 바꿔주세요 (가로 1728×1100 비율). 한 프로젝트에 여러 장이면 <img> 를 순서대로 더 넣으면 됩니다 -->
+                  <li class="ps-screen is-current">
+                    <img src="assets/projects/tripcanvas-0.webp" alt="TripCanvas 첫 화면" width="1728" height="1100" draggable="false">
+                    <img src="assets/projects/tripcanvas-2.webp" alt="TripCanvas 여행 보관함" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/tripcanvas-3.webp" alt="TripCanvas 나라별 여행 폴더" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/tripcanvas-4.webp" alt="TripCanvas 나의 여행지도 — 국내" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/tripcanvas-5.webp" alt="TripCanvas 나의 여행지도 — 해외" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/tripcanvas-6.webp" alt="TripCanvas 여행 상세 — 개요와 이동편" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                  </li>
+                  <li class="ps-screen is-next">
+                    <img src="assets/projects/watchman-0.webp" alt="Watchman 메인 화면" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/watchman-1.webp" alt="Watchman 내 통계" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/watchman-2.webp" alt="Watchman 플래너" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/watchman-3.webp" alt="Watchman 공부 중 화면 — 카메라 집중 감지와 음악·앰비언스" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/watchman-4.webp" alt="Watchman 스터디 그룹 화면 — 함께 공부하는 친구들의 카메라와 채팅" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                  </li>
+                  <li class="ps-screen">
+                    <img src="assets/projects/pikcha-0.webp" alt="Pik-cha 관리자 첫 화면 — 위젯과 3D 카메라 모델" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/pikcha-1.webp" alt="Pik-cha 관리자 웨이팅 리스트" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/pikcha-2.webp" alt="Pik-cha 관리자 사진 인화 관리" width="1728" height="1100" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/pikcha-3.jpg" alt="Pik-cha 웨이팅 등록 화면" width="1342" height="877" draggable="false" loading="lazy" decoding="async">
+                    <img src="assets/projects/pikcha-5.jpg" alt="Pik-cha 웨이팅 등록 완료 화면" width="1342" height="877" draggable="false" loading="lazy" decoding="async">
+                  </li>
                 </ul>
                 <img class="device-over" src="assets/mockup/laptop-notch.png" alt="" width="163" height="29">
               </div>
@@ -318,7 +396,6 @@
           </div>
         </div>
 
-        <!-- Papers — 논문 PDF 두 쪽을 펼친 책 목업에 넣은 이미지 (book-hawe.webp). 원본 PDF 는 assets/papers/ -->
         <div class="pgroup" id="papers">
           <div class="pshow pstatic" data-device="book" aria-label="논문">
             <div class="ps-info">
@@ -331,7 +408,7 @@
                   <p class="ps-sum">HA‘WE 앱의 설계와 구현을 다룬 학술대회 논문.</p>
                   <dl class="ps-meta">
                     <div><dt>학회</dt><dd>KAICTS 학술대회</dd></div>
-                    <div><dt>저자</dt><dd>김찬희, 이경환, 맹한수, 강우준, 안해리</dd></div>
+                    <div><dt>저자</dt><dd>이경환, 김찬희, 맹한수, 강우준, 안해리</dd></div>
                     <div><dt>연도</dt><dd>2026</dd></div>
                   </dl>
                 </li>
@@ -347,15 +424,34 @@
         </div>
       </div>
     </section>
+
+    <section class="block contact" id="contact">
+      <div class="wrap">
+        <header class="block-head">
+          <span class="block-no">03</span>
+          <h2>Contact</h2>
+        </header>
+        <p class="contact-thanks">봐주셔서 감사합니다.<br>궁금한 점이 있다면 편하게 연락 주세요.</p>
+        <dl class="contact-list">
+          <div>
+            <dt>Email</dt>
+            <dd class="contact-mail">devleeekh@gmail.com</dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a class="contact-link" href="https://github.com/leekyounghwan" target="_blank" rel="noopener">github.com/leekyounghwan <span aria-hidden="true">↗</span></a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
     <div class="wrap">
-      <span>© 2026 devleeekh</span>
       <a class="ulink" href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script src="main.js?v=18"></script>
+  <script src="main.js?v=21"></script>
 </body>
 </html>

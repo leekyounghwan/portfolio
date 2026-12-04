@@ -18,7 +18,7 @@ const HISTORY = [
   { year: '2025', title: '', desc: '' },
   { title: '복학', desc: '' },
   { title: '포토부스 프로그램', desc: '촬영부터 결과물까지 이어지는 포토부스 프로그램 구현' },
-  { title: '여행 SNS 앱', desc: '여행 경험을 기록하고 공유하는 SNS 앱 구현' },
+  { title: 'Tripic 여행 SNS 앱', desc: '여행 경로 기록과 공유, 여행 계획을 한 앱에 담은 Flutter 앱 개발' },
   { year: '2026', title: '', desc: '' },
   { title: '컴퓨터소프트웨어과 학회장', desc: '' },
   { title: '학회연합회 부학연장', desc: '' },
@@ -290,20 +290,47 @@ draw();
 document.querySelectorAll('.pshow:not(.pstatic)').forEach((root) => {
   const screens = [...root.querySelectorAll('.ps-screen')];
   const texts = [...root.querySelectorAll('.ps-text')];
-  const stage = root.querySelector('.ps-stage');
   const now = root.querySelector('.ps-now');
   const more = root.querySelector('.ps-more');
   const n = screens.length;
   const pad = (v) => String(v).padStart(2, '0');
-  root.querySelector('.ps-total').textContent = pad(n);
-  if (n < 2) { root.querySelector('.ps-nav').hidden = true; return; }
+
+  // 목업 양옆 화살표: 지금 프로젝트 안에서 화면(이미지)을 넘긴다. 처음과 끝에서는 멈춘다
+  const device = root.querySelector('.device');
+  const pgPrev = root.querySelector('.pg-prev');
+  const pgNext = root.querySelector('.pg-next');
+  const pages = screens.map((el) => [...el.querySelectorAll('img')]);
+  const at = screens.map(() => 0);
+  screens.forEach((el, i) => el.classList.toggle('has-pages', pages[i].length > 1));
+  function page(i, to) {
+    const imgs = pages[i];
+    at[i] = Math.max(0, Math.min(imgs.length - 1, to));
+    imgs.forEach((img, k) => {
+      img.classList.toggle('is-on', k === at[i]);
+      img.classList.toggle('is-before', k < at[i]);
+      img.setAttribute('aria-hidden', k === at[i] ? 'false' : 'true');
+    });
+  }
+  function syncPager() {
+    const total = pages[cur].length;
+    device.dataset.pages = total;
+    pgPrev.disabled = at[cur] === 0;
+    pgNext.disabled = at[cur] === total - 1;
+  }
+  screens.forEach((_, i) => page(i, 0));
+  [pgPrev, pgNext].forEach((b) => b.addEventListener('click', () => { page(cur, at[cur] + +b.dataset.step); syncPager(); }));
 
   let cur = 0;
+  root.querySelector('.ps-total').textContent = pad(n);
+  if (n < 2) { root.querySelector('.ps-nav').hidden = true; syncPager(); return; }
+
   const STATES = ['is-current', 'is-next', 'is-gone', 'no-anim'];
 
   function show(to, dir) {
     const from = cur;
     cur = (to + n) % n;
+    if (cur !== from) page(cur, 0);   // 다른 프로젝트로 넘어가면 그 프로젝트의 첫 화면부터
+    syncPager();
     const next = (cur + 1) % n;
     screens.forEach((el, i) => {
       const was = el.className;
@@ -337,24 +364,6 @@ document.querySelectorAll('.pshow:not(.pstatic)').forEach((root) => {
   show(0, 0);
 
   root.querySelectorAll('.ps-btn').forEach((b) => b.addEventListener('click', () => show(cur + +b.dataset.dir, +b.dataset.dir)));
-  // 오른쪽에 놓인 화면을 누르면 그 화면이 들어온다
-  screens.forEach((el, i) => el.addEventListener('click', () => {
-    if (!moved && el.classList.contains('is-next')) show(i, 1);
-  }));
-
-  // 옆으로 밀기: 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전
-  let x0 = null, moved = false;
-  stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; moved = false; stage.classList.add('is-dragging'); });
-  addEventListener('pointermove', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 6) moved = true; });
-  addEventListener('pointerup', (e) => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0; x0 = null; stage.classList.remove('is-dragging');
-    // 다음 화면이 놓인 쪽에서 목업 쪽으로 밀면 다음 (Webs 는 왼쪽 → 오른쪽으로 밀기)
-    const d = (dx < 0 ? 1 : -1) * (root.dataset.peek === 'left' ? -1 : 1);
-    if (Math.abs(dx) > 40) show(cur + d, d);
-    setTimeout(() => { moved = false; }, 0);
-  });
-  addEventListener('pointercancel', () => { x0 = null; stage.classList.remove('is-dragging'); });
 
   // 키보드: 슬라이드 안에서 좌우 화살표
   root.addEventListener('keydown', (e) => {
@@ -452,3 +461,25 @@ document.querySelectorAll('.pshow:not(.pstatic)').forEach((root) => {
   hero.addEventListener('pointerleave', () => { mx = my = -1e4; kick(); });
   addEventListener('resize', () => { measured = false; });
 })();
+
+// ----- About 의 Email: 누르면 주소가 복사된다 -----
+document.querySelectorAll('.copy-mail').forEach((btn) => {
+  const note = btn.nextElementSibling;
+  let hide;
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; }
+    catch {
+      // http 로 열었거나 권한이 없을 때: 숨긴 입력칸으로 복사
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy'); ta.remove();
+    }
+    note.textContent = ok ? '복사됨' : text;   // 실패하면 주소를 보여줘서 직접 복사할 수 있게
+    note.classList.add('is-on');
+    clearTimeout(hide);
+    hide = setTimeout(() => note.classList.remove('is-on'), ok ? 1600 : 6000);
+  });
+});

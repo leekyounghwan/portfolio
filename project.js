@@ -30,12 +30,24 @@
   const device = isApp
     ? { cls: 'phone', frame: ['assets/mockup/phone-frame.png', 900, 1860], over: ['assets/mockup/phone-island.png', 258, 75], scr: [1206, 2622] }
     : { cls: 'laptop', frame: ['assets/mockup/laptop-frame.png', 1600, 1116], over: ['assets/mockup/laptop-notch.png', 163, 29], scr: [1728, 1100] };
+  // 첫 화면 목업: gallery 의 화면들을 넣고 목업 아래 화살표로 넘겨 본다 (gallery 가 비면 cover 한 장)
+  const shots = p.gallery?.length ? p.gallery : [p.cover].filter(Boolean);
+  const pad2 = (v) => String(v).padStart(2, '0');
+  const many = shots.length > 1;
   $('pdDevice').innerHTML = `
     <div class="device ${device.cls}">
       <img class="device-frame" src="${device.frame[0]}" alt="" width="${device.frame[1]}" height="${device.frame[2]}">
-      <ul class="ps-screens"><li class="ps-screen is-current"><img src="${esc(p.cover)}" alt="${esc(p.title)} 화면" width="${device.scr[0]}" height="${device.scr[1]}"></li></ul>
+      <ul class="ps-screens"><li class="ps-screen is-current${many ? ' has-pages' : ''}">${shots.map((g, n) => `
+        <img src="${esc(g)}" alt="${esc(p.title)} 화면 ${n + 1}" width="${device.scr[0]}" height="${device.scr[1]}"${n === 0 ? ' class="is-on"' : ' loading="lazy" decoding="async" aria-hidden="true"'}>`).join('')}
+      </li></ul>
       <img class="device-over" src="${device.over[0]}" alt="" width="${device.over[1]}" height="${device.over[2]}">
-    </div>`;
+    </div>
+    ${many ? `
+    <div class="pd-pager">
+      <button type="button" class="pg-btn pg-prev" data-step="-1" aria-label="이전 화면" data-tip="이전 화면">←</button>
+      <p class="pd-shots-count" aria-live="polite"><span class="ps-now">01</span> / ${pad2(shots.length)}</p>
+      <button type="button" class="pg-btn pg-next" data-step="1" aria-label="다음 화면" data-tip="다음 화면">→</button>
+    </div>` : ''}`;
 
   // ----- 본문: 비어 있는 칸은 빠진다 -----
   const sec = (id, title, body) => body ? `
@@ -58,9 +70,6 @@
           <div><dt>해결</dt><dd>${esc(c.solution)}</dd></div>
         </dl>
       </article>`).join('')}</div>` : '';
-  const gallery = p.gallery?.length ? `<ul class="pd-gallery" data-kind="${p.kind}">${p.gallery.map((g, n) => `
-      <li><img src="${esc(g)}" alt="${esc(p.title)} 화면 ${n + 1}" width="${device.scr[0]}" height="${device.scr[1]}" loading="lazy" decoding="async"></li>`).join('')}</ul>` : '';
-
   $('pdBody').innerHTML = [
     sec('overview', '개요', overview),
     sec('features', '주요 기능', features),
@@ -68,16 +77,45 @@
     sec('my', '맡은 일', ul(p.my)),
     sec('challenges', '문제와 해결', challenges),
     sec('results', '결과', ul(p.results)),
-    sec('screens', '화면', gallery),
   ].join('');
 
-  // ----- 다음 프로젝트 -----
-  const next = list[(i + 1) % list.length];
-  if (next !== p) {
-    $('pdNext').innerHTML = `
-      <a class="pd-next-link" href="project.html?p=${encodeURIComponent(next.slug)}">
-        <span class="pd-next-label">다음 프로젝트</span>
-        <span class="pd-next-title">${esc(next.name ? `${next.title} ${next.name}` : next.title)} <span aria-hidden="true">→</span></span>
+  // ----- 첫 화면 목업 넘기기: 처음과 끝에서는 멈춘다 -----
+  const box = $('pdDevice');
+  if (many) {
+    const imgs = [...box.querySelectorAll('.ps-screen img')];
+    const prev = box.querySelector('.pg-prev');
+    const nextBtn = box.querySelector('.pg-next');
+    const now = box.querySelector('.ps-now');
+    let at = 0;
+    const go = (to) => {
+      at = Math.max(0, Math.min(imgs.length - 1, to));
+      imgs.forEach((img, k) => {
+        img.classList.toggle('is-on', k === at);
+        img.classList.toggle('is-before', k < at);
+        img.setAttribute('aria-hidden', k === at ? 'false' : 'true');
+      });
+      prev.disabled = at === 0;
+      nextBtn.disabled = at === imgs.length - 1;
+      now.textContent = pad2(at + 1);
+    };
+    go(0);
+    [prev, nextBtn].forEach((b) => b.addEventListener('click', () => go(at + +b.dataset.step)));
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+    });
+  }
+
+  // ----- 이전 / 다음 프로젝트 (목록 끝에서는 처음·끝으로 돈다) -----
+  if (list.length > 1) {
+    const prevP = list[(i - 1 + list.length) % list.length];
+    const next = list[(i + 1) % list.length];
+    const nm = (x) => esc(x.name ? `${x.title} ${x.name}` : x.title);
+    const link = (x, dir) => `
+      <a class="pd-nav-link pd-nav-${dir}" href="project.html?p=${encodeURIComponent(x.slug)}" rel="${dir}">
+        <span class="pd-next-label">${dir === 'prev' ? '이전 프로젝트' : '다음 프로젝트'}</span>
+        <span class="pd-next-title">${dir === 'prev' ? '<span aria-hidden="true">←</span> ' : ''}${nm(x)}${dir === 'next' ? ' <span aria-hidden="true">→</span>' : ''}</span>
       </a>`;
+    $('pdNext').innerHTML = `<div class="pd-nav">${link(prevP, 'prev')}${link(next, 'next')}</div>`;
   }
 })();
