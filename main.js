@@ -287,11 +287,12 @@ draw();
 })();
 
 // ----- 프로젝트(Apps·Webs): 다음 화면이 목업 안으로 밀려 들어간다 -----
-document.querySelectorAll('.pshow').forEach((root) => {
+document.querySelectorAll('.pshow:not(.pstatic)').forEach((root) => {
   const screens = [...root.querySelectorAll('.ps-screen')];
   const texts = [...root.querySelectorAll('.ps-text')];
   const stage = root.querySelector('.ps-stage');
   const now = root.querySelector('.ps-now');
+  const more = root.querySelector('.ps-more');
   const n = screens.length;
   const pad = (v) => String(v).padStart(2, '0');
   root.querySelector('.ps-total').textContent = pad(n);
@@ -330,6 +331,8 @@ document.querySelectorAll('.pshow').forEach((root) => {
     });
     texts.forEach((t, i) => t.classList.toggle('is-current', i === cur));
     now.textContent = pad(cur + 1);
+    // 자세히 보기: 지금 보이는 프로젝트의 페이지로
+    if (more && texts[cur]?.dataset.slug) more.href = `project.html?p=${texts[cur].dataset.slug}`;
   }
   show(0, 0);
 

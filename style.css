@@ -218,7 +218,7 @@ ol, ul { list-style: none; }
 }
 .photo:hover img { filter: none; transform: scale(1.03); }
 .profile-name { font-size: clamp(24px, 2vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
-.profile-role { margin-top: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.profile-role { margin-top: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--muted); }
 .profile-bio { margin-top: 16px; display: grid; gap: 10px; color: var(--ink-2); font-size: 16px; line-height: 1.65; word-break: keep-all; }
 .profile-links { margin-top: 8px; display: flex; gap: 22px; font-size: 14px; }
 
@@ -414,6 +414,19 @@ ol, ul { list-style: none; }
 .pshow[data-peek="none"] .ps-stage { justify-content: center; padding-left: 0; }
 .pshow[data-peek="none"] .ps-screen.is-next { opacity: 0; pointer-events: none; box-shadow: none; }
 
+/* Papers: 넘기지 않는 한 장 — 펼친 책 이미지 */
+.pshow[data-device="book"] { --dw: clamp(280px, min(42vw, (100svh - 240px) * 1.416), 640px); background: #e9edf0; }   /* 책 1800×1271 */
+.pstatic .ps-stage { cursor: default; touch-action: auto; justify-content: center; padding-left: 0; }
+.book { width: var(--dw); height: auto; filter: drop-shadow(0 26px 30px rgba(30, 36, 44, .2)) drop-shadow(0 4px 6px rgba(30, 36, 44, .12)); }
+.ps-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: 15px; font-weight: 600;
+  transition: transform .2s var(--ease), background-color .25s;
+}
+.ps-link:hover { transform: translateY(-2px); background: #000; }
+.ps-link:active { transform: scale(.97); }
+.ps-nav .ps-more { margin-left: 8px; }
+
 /* Webs: 왼쪽 목업 · 오른쪽 글, 다음 화면은 목업 왼쪽에 놓이고 왼쪽에서 들어온다 */
 .pshow[data-peek="left"] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .pshow[data-peek="left"] .ps-info { grid-column: 2; grid-row: 1; }
@@ -426,6 +439,79 @@ ol, ul { list-style: none; }
 .pshow[data-peek="left"] .ps-screen.is-gone { transform: scale(.94); }
 
 .foot .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 18px; font-size: 13px; color: var(--muted); }
+
+/* ---------- 프로젝트 상세 페이지 (project.html) ---------- */
+.page-project main { padding-top: 88px; }
+.pd-panel {
+  --dw: clamp(220px, min(24vw, (100svh - 260px) / 2.067), 320px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center;
+  min-height: calc(100svh - 120px); padding: clamp(32px, 5vh, 56px) clamp(24px, 4vw, 64px);
+  border-radius: 28px; background: #f3efe7;
+}
+.pd-panel[data-kind="web"] { --dw: clamp(300px, min(40vw, (100svh - 220px) * 1.434), 620px); background: #ecefe9; }
+.pd-back { font-size: 14px; }
+.pd-kicker { margin-top: clamp(24px, 5vh, 48px); font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.pd-title { margin-top: 12px; font-size: clamp(34px, 4.2vw, 60px); font-weight: 700; letter-spacing: -.04em; line-height: 1.08; word-break: keep-all; }
+.pd-title span { color: var(--muted); }
+.pd-summary { margin-top: 18px; max-width: 36ch; font-size: 18px; color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
+.pd-meta { margin-top: 28px; }
+.pd-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.pd-link2 {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px;
+  border: 1px solid rgba(40, 32, 20, .16); background: #fff; font-size: 15px; font-weight: 600;
+  transition: transform .2s var(--ease), border-color .25s;
+}
+.pd-link2:hover { transform: translateY(-2px); border-color: var(--ink); }
+.pd-link2:active { transform: scale(.97); }
+.pd-device { display: flex; justify-content: center; }
+
+.pd-body { padding-top: clamp(64px, 10vh, 120px); }
+.pd-sec {
+  display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr); gap: 24px clamp(32px, 5vw, 80px);
+  padding: clamp(40px, 6vh, 64px) 0; border-top: 1px solid var(--line);
+}
+.pd-h { font-family: var(--display); font-size: clamp(24px, 2.4vw, 34px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.pd-content { min-width: 0; }
+.pd-content > p { max-width: 62ch; font-size: 17px; line-height: 1.75; color: var(--ink-2); word-break: keep-all; }
+.pd-content > p + p { margin-top: 14px; }
+.pd-list { display: grid; gap: 10px; }
+.pd-list li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+.pd-list li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+.pd-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pd-card { padding: 24px; border-radius: 18px; background: #f6f5f1; }
+.pd-no { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.pd-card h3 { margin: 10px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; word-break: keep-all; }
+.pd-card p { margin-top: 8px; font-size: 15px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+.pd-stack { display: flex; flex-wrap: wrap; gap: 10px; }
+.pd-stack li {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
+  background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; font-weight: 600;
+}
+.pd-stack li:not(:has(img)) { padding-left: 16px; }
+.pd-stack img { width: 22px; height: 22px; object-fit: contain; }
+.pd-issues { display: grid; gap: 14px; }
+.pd-issue { padding: 24px; border-radius: 18px; background: #f6f5f1; }
+.pd-issue h3 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.02em; word-break: keep-all; }
+.pd-issue dl { margin: 14px 0 0; display: grid; gap: 10px; }
+.pd-issue dl > div { display: grid; grid-template-columns: 48px 1fr; gap: 12px; }
+.pd-issue dt { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 3px; }
+.pd-issue dd { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+.pd-gallery { display: grid; gap: 14px; }
+.pd-gallery[data-kind="app"] { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.pd-gallery[data-kind="web"] { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.pd-gallery li { overflow: hidden; border-radius: 18px; background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); }
+.pd-gallery[data-kind="app"] li { border-radius: 24px; }
+.pd-gallery img { width: 100%; height: auto; transition: transform .5s var(--ease); }
+.pd-gallery li:hover img { transform: scale(1.025); }
+
+.pd-next { padding-top: 24px; padding-bottom: clamp(64px, 10vh, 120px); }
+.pd-next-link {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap;
+  padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.pd-next-label { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.pd-next-title { font-size: clamp(24px, 3vw, 40px); font-weight: 700; letter-spacing: -.035em; transition: transform .35s var(--ease); }
+.pd-next-link:hover .pd-next-title { transform: translateX(-8px); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
@@ -451,6 +537,13 @@ ol, ul { list-style: none; }
   .ps-texts { padding-top: 28px; }
   .ps-stage { grid-column: 1; padding-left: 0; }
   .pshow[data-peek="left"] { grid-template-columns: 1fr; }
+  .pd-panel { grid-template-columns: 1fr; min-height: 0; border-radius: 22px; --dw: 220px; }
+  .pd-panel[data-kind="web"] { --dw: calc(100vw - 2 * var(--pad) - 48px); }
+  .pd-sec { grid-template-columns: 1fr; }
+  .pd-cards { grid-template-columns: 1fr; }
+  .pd-gallery[data-kind="app"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pd-gallery[data-kind="web"] { grid-template-columns: 1fr; }
+  .pshow[data-device="book"] { --dw: calc(100vw - 2 * var(--pad) - 2 * var(--pp)); }
   .pshow[data-peek="left"] .ps-info { grid-column: 1; grid-row: 1; }
   .pshow[data-peek="left"] .ps-stage { grid-column: 1; grid-row: 2; padding-right: 0; }
   .stack-group { grid-template-columns: 1fr; }

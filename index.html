@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
   <link rel="preload" href="assets/fonts/chunko-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/kurdis-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=39">
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -60,9 +60,9 @@
             </figure>
             <div class="profile-text">
             <h3 class="profile-name">Kyounghwan Lee</h3>
-            <p class="profile-role">Developer</p>
+            <p class="profile-role">DevOps Junior Developer</p>
             <div class="profile-bio">
-              <p>안녕하세요<br> 디자인을 좋아하는 DevOps 개발자 이경환 입니다.</p>
+              <p>안녕하세요<br> 디자인을 좋아하는 DevOps 주니어 개발자 이경환 입니다.</p>
             </div>
             <ul class="profile-links">
               <li><a class="ulink" href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
@@ -226,9 +226,9 @@
                 <h3>Apps</h3>
                 <p class="ps-count"><span class="ps-now">01</span> / <span class="ps-total">02</span></p>
               </header>
-              <!-- 프로젝트마다 이름 · 한 줄 소개 · 소개 글 · 기간/역할/기술 -->
+              <!-- 프로젝트마다 이름 · 한 줄 소개 · 소개 글 · 기간/역할/기술. data-slug 는 자세히 보기 페이지(project.html?p=…)의 이름이고, project-data.js 의 slug 와 같아야 한다 -->
               <ul class="ps-texts" aria-live="polite">
-                  <li class="ps-text is-current">
+                  <li class="ps-text is-current" data-slug="hawe">
                     <h4 class="ps-title">AI 관계 유지 앱</h4>
                     <p class="ps-sum">관계에 맞춘 AI 미션으로 소중한 사이를 이어 가는 앱.</p>
                     <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
@@ -238,7 +238,7 @@
                       <div><dt>기술</dt><dd>적어 주세요</dd></div>
                     </dl>
                   </li>
-                  <li class="ps-text">
+                  <li class="ps-text" data-slug="travel-sns">
                     <h4 class="ps-title">여행 SNS 앱</h4>
                     <p class="ps-sum">여행 경험을 기록하고 공유하는 SNS 앱.</p>
                     <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
@@ -252,6 +252,7 @@
               <div class="ps-nav">
                 <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 앱">←</button>
                 <button type="button" class="ps-btn" data-dir="1" aria-label="다음 앱">→</button>
+                <a class="ps-link ps-more" href="project.html?p=hawe">자세히 보기 <span aria-hidden="true">→</span></a>
               </div>
             </div>
             <div class="ps-stage">
@@ -275,9 +276,9 @@
                 <h3>Webs</h3>
                 <p class="ps-count"><span class="ps-now">01</span> / <span class="ps-total">02</span></p>
               </header>
-              <!-- 프로젝트마다 이름 · 한 줄 소개 · 소개 글 · 기간/역할/기술 -->
+              <!-- 프로젝트마다 이름 · 한 줄 소개 · 소개 글 · 기간/역할/기술. data-slug 는 자세히 보기 페이지(project.html?p=…)의 이름이고, project-data.js 의 slug 와 같아야 한다 -->
               <ul class="ps-texts" aria-live="polite">
-                  <li class="ps-text is-current">
+                  <li class="ps-text is-current" data-slug="trip-archive">
                     <h4 class="ps-title">여행 계획·아카이브 웹</h4>
                     <p class="ps-sum">여행 계획을 세우고 다녀온 여행을 한곳에 모아 두는 웹.</p>
                     <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
@@ -287,7 +288,7 @@
                       <div><dt>기술</dt><dd>적어 주세요</dd></div>
                     </dl>
                   </li>
-                  <li class="ps-text">
+                  <li class="ps-text" data-slug="web-2">
                     <h4 class="ps-title">웹 프로젝트 2</h4>
                     <p class="ps-sum">한 줄 소개를 적어 주세요.</p>
                     <p class="ps-desc">어떤 문제를 풀려고 만들었는지, 맡은 일과 결과를 두세 문장으로 적어 주세요.</p>
@@ -301,6 +302,7 @@
               <div class="ps-nav">
                 <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 웹">←</button>
                 <button type="button" class="ps-btn" data-dir="1" aria-label="다음 웹">→</button>
+                <a class="ps-link ps-more" href="project.html?p=trip-archive">자세히 보기 <span aria-hidden="true">→</span></a>
               </div>
             </div>
             <div class="ps-stage">
@@ -315,6 +317,34 @@
             </div>
           </div>
         </div>
+
+        <!-- Papers — 논문 PDF 두 쪽을 펼친 책 목업에 넣은 이미지 (book-hawe.webp). 원본 PDF 는 assets/papers/ -->
+        <div class="pgroup" id="papers">
+          <div class="pshow pstatic" data-device="book" aria-label="논문">
+            <div class="ps-info">
+              <header class="ps-head">
+                <h3>Papers</h3>
+              </header>
+              <ul class="ps-texts">
+                <li class="ps-text is-current">
+                  <h4 class="ps-title">관계 맞춤형 AI 미션으로 소규모 그룹의 일상 공유와 관계 유지를 돕는 모바일 앱 개발</h4>
+                  <p class="ps-sum">HA‘WE 앱의 설계와 구현을 다룬 학술대회 논문.</p>
+                  <dl class="ps-meta">
+                    <div><dt>학회</dt><dd>KAICTS 학술대회</dd></div>
+                    <div><dt>저자</dt><dd>김찬희, 이경환, 맹한수, 강우준, 안해리</dd></div>
+                    <div><dt>연도</dt><dd>2026</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <div class="ps-nav">
+                <a class="ps-link" href="assets/papers/hawe-kaicts-2026.pdf" target="_blank" rel="noopener">논문 PDF 보기 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="ps-stage">
+              <img class="book" src="assets/mockup/book-hawe.webp" alt="펼친 책에 실린 HA‘WE 논문 두 쪽" width="1800" height="1271" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -326,6 +356,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=15"></script>
+  <script src="main.js?v=17"></script>
 </body>
 </html>
