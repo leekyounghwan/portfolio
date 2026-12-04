@@ -447,6 +447,9 @@ ol, ul { list-style: none; }
 .pshow[data-peek="left"] .ps-screen.is-next { transform: translateX(calc(-104% - var(--peek))) scale(var(--peek-scale)); }
 .pshow[data-peek="left"] .ps-screen.is-next:hover { transform: translateX(calc(-104% - var(--peek) + 8px)) scale(var(--peek-scale)); }
 .pshow[data-peek="left"] .ps-screen.is-gone { transform: scale(.94); }
+/* Webs 도 다음 화면은 숨긴다 — 화살표(또는 밀기)로만 넘긴다 */
+.pshow[data-peek="left"] .ps-stage { justify-content: center; padding-right: 0; }
+.pshow[data-peek="left"] .ps-screen.is-next { opacity: 0; pointer-events: none; box-shadow: none; }
 
 .foot .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 18px; font-size: 13px; color: var(--muted); }
 
