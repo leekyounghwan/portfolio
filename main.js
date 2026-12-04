@@ -362,3 +362,93 @@ document.querySelectorAll('.pshow:not(.pstatic)').forEach((root) => {
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, -1); }
   });
 });
+
+// ----- 첫 화면: 커서가 다가오면 글자가 하나씩 자석처럼 비켜났다가 돌아온다 -----
+(() => {
+  const title = document.querySelector('.hero-title');
+  const hero = document.querySelector('.hero');
+  if (!title || !hero) return;
+  const lines = [...title.querySelectorAll('.line > span')];
+  // 등장(rise)이 끝나면 줄 잘림을 푼다
+  lines.at(-1)?.addEventListener('animationend', () => title.classList.add('is-risen'), { once: true });
+  setTimeout(() => title.classList.add('is-risen'), 1600);
+
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!fine.matches || still.matches) return;
+
+  // 글자마다 감싼다 (읽기 프로그램은 h1 의 aria-label 을 읽는다).
+  // 감싸면 글자 사이 커닝이 사라지므로, 감싸기 전 글자 자리를 재 두었다가 그 차이를 margin 으로 되돌린다
+  const chars = [];
+  function split() {
+    const fsz = parseFloat(getComputedStyle(title).fontSize);
+    lines.forEach((line) => {
+      const node = line.firstChild; const text = node.textContent;
+      const before = [];
+      const range = document.createRange();
+      for (let i = 0; i < text.length; i++) { range.setStart(node, i); range.setEnd(node, i + 1); before.push(range.getBoundingClientRect().left); }
+      line.textContent = '';
+      line.setAttribute('aria-hidden', 'true');
+      const els = [...text].map((c) => {
+        const s = document.createElement('span');
+        s.className = 'ch'; s.textContent = c; line.appendChild(s);
+        chars.push({ el: s, x: 0, y: 0, cx: 0, cy: 0, tx: 0, ty: 0 });
+        return s;
+      });
+      // 앞 글자에 준 margin 은 이미 뒤 글자 자리에 반영되므로, 매번 다시 재서 남은 차이만 준다
+      const x0 = els[0].getBoundingClientRect().left;
+      els.forEach((s, i) => {
+        if (!i) return;
+        const d = (before[i] - before[0]) - (s.getBoundingClientRect().left - x0);
+        if (Math.abs(d) > 0.1) s.style.marginLeft = `${(d / fsz).toFixed(4)}em`;
+      });
+    });
+  }
+
+  let fs = 100, R = 200, PUSH = 30;
+  // 글자 원래 자리(첫 화면 기준 좌표)를 잰다: 지금 밀린 만큼 빼고 잰다
+  function measure() {
+    const h = hero.getBoundingClientRect();
+    fs = parseFloat(getComputedStyle(title).fontSize);
+    R = fs * 1.35;          // 이 거리 안에서 반응
+    PUSH = fs * 0.22;       // 가장 가까울 때 밀리는 거리
+    chars.forEach((c) => {
+      const r = c.el.getBoundingClientRect();
+      c.cx = r.left + r.width / 2 - c.x - h.left;
+      c.cy = r.top + r.height / 2 - c.y - h.top;
+    });
+  }
+
+  let mx = -1e4, my = -1e4, raf = 0;
+  function frame() {
+    raf = 0;
+    let moving = false;
+    for (const c of chars) {
+      const dx = c.cx - mx, dy = c.cy - my;
+      const d = Math.hypot(dx, dy);
+      if (d < R && d > 0.01) {
+        const k = 1 - d / R; const f = k * k * PUSH;   // 가까울수록 세게
+        c.tx = (dx / d) * f; c.ty = (dy / d) * f;
+      } else { c.tx = 0; c.ty = 0; }
+      // 스프링처럼 부드럽게 따라간다
+      c.x += (c.tx - c.x) * 0.16; c.y += (c.ty - c.y) * 0.16;
+      if (Math.abs(c.tx - c.x) > 0.05 || Math.abs(c.ty - c.y) > 0.05) moving = true;
+      else { c.x = c.tx; c.y = c.ty; }
+      c.el.style.transform = (c.x || c.y) ? `translate(${c.x.toFixed(2)}px, ${c.y.toFixed(2)}px)` : '';
+    }
+    if (moving) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  let measured = false, ready = false;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { split(); ready = true; });
+  hero.addEventListener('pointermove', (e) => {
+    if (!ready || !title.classList.contains('is-risen')) return;
+    if (!measured) { measure(); measured = true; }
+    const h = hero.getBoundingClientRect();
+    mx = e.clientX - h.left; my = e.clientY - h.top;
+    kick();
+  });
+  hero.addEventListener('pointerleave', () => { mx = my = -1e4; kick(); });
+  addEventListener('resize', () => { measured = false; });
+})();
