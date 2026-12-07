@@ -372,21 +372,10 @@ document.querySelectorAll('.pshow:not(.pstatic)').forEach((root) => {
   });
 });
 
-// ----- 첫 화면: 커서가 다가오면 글자가 하나씩 자석처럼 비켜났다가 돌아온다 -----
-(() => {
-  const title = document.querySelector('.hero-title');
-  const hero = document.querySelector('.hero');
-  if (!title || !hero) return;
-  const lines = [...title.querySelectorAll('.line > span')];
-  // 등장(rise)이 끝나면 줄 잘림을 푼다
-  lines.at(-1)?.addEventListener('animationend', () => title.classList.add('is-risen'), { once: true });
-  setTimeout(() => title.classList.add('is-risen'), 1600);
-
-  const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!fine.matches || still.matches) return;
-
-  // 글자마다 감싼다 (읽기 프로그램은 h1 의 aria-label 을 읽는다).
+// ----- 커서가 다가오면 글자가 하나씩 자석처럼 비켜났다가 돌아온다 (첫 화면 + 섹션 제목) -----
+// title: 글자 크기를 잴 요소, lines: 글자로 나눌 span 들, area: 커서를 듣는 범위, ready: 움직여도 되는지
+function magnetize({ title, lines, area, ready = () => true }) {
+  // 글자마다 감싼다 (읽기 프로그램은 title 의 aria-label 을 읽는다).
   // 감싸면 글자 사이 커닝이 사라지므로, 감싸기 전 글자 자리를 재 두었다가 그 차이를 margin 으로 되돌린다
   const chars = [];
   function split() {
@@ -414,23 +403,26 @@ document.querySelectorAll('.pshow:not(.pstatic)').forEach((root) => {
     });
   }
 
-  let fs = 100, R = 200, PUSH = 30;
-  // 글자 원래 자리(첫 화면 기준 좌표)를 잰다: 지금 밀린 만큼 빼고 잰다
+  let R = 200, PUSH = 30;
+  // 글자 원래 자리(title 기준 좌표)를 잰다: 지금 밀린 만큼 빼고 잰다.
+  // title 기준이라 스크롤하거나 고정(sticky)돼도 자리가 어긋나지 않는다
   function measure() {
-    const h = hero.getBoundingClientRect();
-    fs = parseFloat(getComputedStyle(title).fontSize);
+    const t = title.getBoundingClientRect();
+    const fs = parseFloat(getComputedStyle(title).fontSize);
     R = fs * 1.35;          // 이 거리 안에서 반응
     PUSH = fs * 0.22;       // 가장 가까울 때 밀리는 거리
     chars.forEach((c) => {
       const r = c.el.getBoundingClientRect();
-      c.cx = r.left + r.width / 2 - c.x - h.left;
-      c.cy = r.top + r.height / 2 - c.y - h.top;
+      c.cx = r.left + r.width / 2 - c.x - t.left;
+      c.cy = r.top + r.height / 2 - c.y - t.top;
     });
   }
 
-  let mx = -1e4, my = -1e4, raf = 0;
+  let px = -1e4, py = -1e4, inside = false, raf = 0;
   function frame() {
     raf = 0;
+    const t = title.getBoundingClientRect();
+    const mx = inside ? px - t.left : -1e4, my = inside ? py - t.top : -1e4;
     let moving = false;
     for (const c of chars) {
       const dx = c.cx - mx, dy = c.cy - my;
@@ -449,17 +441,43 @@ document.querySelectorAll('.pshow:not(.pstatic)').forEach((root) => {
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
-  let measured = false, ready = false;
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { split(); ready = true; });
-  hero.addEventListener('pointermove', (e) => {
-    if (!ready || !title.classList.contains('is-risen')) return;
+  let measured = false, split_ = false;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { split(); split_ = true; });
+  area.addEventListener('pointermove', (e) => {
+    if (!split_ || !ready()) return;
     if (!measured) { measure(); measured = true; }
-    const h = hero.getBoundingClientRect();
-    mx = e.clientX - h.left; my = e.clientY - h.top;
+    px = e.clientX; py = e.clientY; inside = true;
     kick();
   });
-  hero.addEventListener('pointerleave', () => { mx = my = -1e4; kick(); });
+  area.addEventListener('pointerleave', () => { inside = false; kick(); });
+  addEventListener('scroll', () => { if (inside) kick(); }, { passive: true });   // 커서는 그대로인데 글자가 스크롤로 다가올 때
   addEventListener('resize', () => { measured = false; });
+}
+
+(() => {
+  const title = document.querySelector('.hero-title');
+  const hero = document.querySelector('.hero');
+  if (!title || !hero) return;
+  const lines = [...title.querySelectorAll('.line > span')];
+  // 등장(rise)이 끝나면 줄 잘림을 푼다
+  lines.at(-1)?.addEventListener('animationend', () => title.classList.add('is-risen'), { once: true });
+  setTimeout(() => title.classList.add('is-risen'), 1600);
+
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!fine.matches || still.matches) return;
+
+  magnetize({ title, lines, area: hero, ready: () => title.classList.contains('is-risen') });
+
+  // 섹션 제목(About · Projects · Contact): 제목 글자를 한 겹 감싸 같은 방식으로 움직인다
+  document.querySelectorAll('.block-head h2').forEach((h2) => {
+    const text = h2.textContent.trim();
+    h2.setAttribute('aria-label', text);
+    const inner = document.createElement('span');
+    inner.className = 'mag'; inner.textContent = text;
+    h2.textContent = ''; h2.appendChild(inner);
+    magnetize({ title: h2, lines: [inner], area: h2.closest('section') || h2 });
+  });
 })();
 
 // ----- About 의 Email: 누르면 주소가 복사된다 -----
