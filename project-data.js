@@ -3,7 +3,7 @@
 // - kind: 'app' 이면 폰 목업, 'web' 이면 맥북 목업에 cover 화면이 들어갑니다.
 // - stack 의 icon 은 assets/icons/ 의 파일 이름(확장자 빼고). 없으면 글자만 나옵니다.
 // - 비워 둔 항목(빈 배열, 빈 문자열)은 페이지에서 그 칸이 통째로 빠집니다.
-// - hawe 는 학술대회 논문, tripic·tripcanvas·watchman 은 각 저장소 내용으로 채웠습니다. pikcha 는 아직 비어 있습니다.
+// - hawe 는 학술대회 논문, tripic·tripcanvas·watchman 은 각 저장소 내용으로 채웠습니다.
 window.PROJECTS = [
   {
     slug: 'hawe',
@@ -15,13 +15,13 @@ window.PROJECTS = [
     role: 'PM · 프론트엔드',
     team: '5명',
     stack: [
-      { name: 'SwiftUI' },
-      { name: 'Kotlin · Compose' },
+      { name: 'SwiftUI', icon: 'swift' },
+      { name: 'Kotlin · Compose', icon: 'kotlin' },
       { name: 'Spring Boot', icon: 'spring' },
       { name: 'MySQL (RDS)', icon: 'mysql' },
       { name: 'Docker', icon: 'docker' },
       { name: 'AWS', icon: 'aws' },
-      { name: 'Amazon Bedrock' },
+      { name: 'Amazon Bedrock', icon: 'bedrock' },
     ],
     cover: 'assets/projects/hawe-0.png',
     links: [
@@ -39,8 +39,14 @@ window.PROJECTS = [
       { title: '얼굴 모자이크', desc: '사진 속 얼굴을 기기 안에서 찾아 가리고, 서버에는 모자이크된 이미지만 올립니다.' },
     ],
     my: [
-      'TODO: 내가 맡은 일을 적어 주세요 (예: Spring Boot API 서버와 미션 스케줄러 구현)',
-      'TODO: 예) Docker 이미지로 EC2 배포, Lambda 비전 서비스 분리',
+      'iOS(SwiftUI) 앱 개발: Figma 변수 기준 색·폰트 토큰과 공통 컴포넌트(버튼, 칩, 입력창, 아바타 등) 디자인 시스템 구축',
+      '가입·로그인, 그룹 만들기·초대 코드 참여, 오늘의 미션, 그림·사진·글·음성 미션 수행, 결과 공개·작품 상세, 기록 캘린더, 마이페이지 화면 구현',
+      'Android(Kotlin · Compose) 앱 1–4단계 화면을 같은 흐름으로 구현하고, Android 의 서버 연결을 iOS 로 옮겨 두 앱의 동작을 맞춤',
+      'API 클라이언트 구현: JSON·사진/음성 업로드, 토큰 만료 시 한 번 재발급, 키체인 토큰 저장, 오류 코드별 안내 문구',
+      '미션 올리기 비동기 처리: 올리는 중·실패 시 입력 유지·이미 올림·마감 지각 상태를 화면에 반영',
+      '그리는 중 AI 가 실시간으로 그림을 추측하는 화면: 결과를 지수이동평균으로 다듬고 1등이 바뀔 때 여유 폭을 둬 추측이 흔들리지 않게 함 (iOS·Android, 단위 테스트 포함)',
+      '홈 알림 목록(오늘/이전 구분, 읽음 처리 후 해당 화면으로 이동), 사진 미션 카메라 배율 확대 기능 추가',
+      'Cordova 하이브리드 앱을 정리하고 iOS·Android 네이티브로 프론트엔드 구조 일원화',
     ],
     challenges: [
       { title: '호출이 적은 비전 서비스의 비용', problem: '사진 제출·미션 발행·검색 때만 쓰이는 비전 모델을 상시 서버에 두면 자원이 낭비됩니다.', solution: '비전 서비스를 AWS Lambda 로 분리해 호출된 만큼만 과금되게 하고, API 서버와 구조적으로 떼어 유지보수성을 높였습니다.' },
@@ -63,11 +69,11 @@ window.PROJECTS = [
     role: 'PM · 프론트엔드',
     team: '5명',
     stack: [
-      { name: 'Flutter' },
-      { name: 'Dart' },
-      { name: 'Firebase Auth · Firestore · Storage' },
-      { name: 'Cloud Functions' },
-      { name: 'Google Maps API' },
+      { name: 'Flutter', icon: 'flutter' },
+      { name: 'Dart', icon: 'dart' },
+      { name: 'Firebase Auth · Firestore · Storage', icon: 'firebase' },
+      { name: 'Cloud Functions', icon: 'firebase' },
+      { name: 'Google Maps API', icon: 'googlemaps' },
       { name: 'Geolocator' },
     ],
     cover: 'assets/projects/tripic-0.png',
@@ -84,7 +90,8 @@ window.PROJECTS = [
     ],
     my: [
       'TODO: 내가 맡은 일을 적어 주세요',
-      'iOS 빌드 환경 구성 (CocoaPods, Firebase·Google Maps iOS 설정)',
+      'Android 로만 돌던 앱을 iOS 에서도 구동되게 빌드 환경 구성: iOS 15.6 기준 CocoaPods 의존성, Firebase 초기화, Google Maps SDK 연결',
+      '위치(사용 중·항상), 카메라, 사진 보관함, 마이크 권한 문구를 넣어 iOS 에서 경로 기록과 사진 촬영이 동작하도록 설정',
     ],
     challenges: [
       { title: '경로 기록의 정확도와 저장 비용', problem: '위치가 바뀔 때마다 그대로 저장하면 제자리에서도 GPS 오차로 점이 쌓이고, Firestore 쓰기 횟수가 크게 늘어납니다.', solution: '5m 단위로 위치를 받고 3m 미만의 이동은 버렸습니다. 점은 메모리에 모았다가 10개가 쌓이거나 30초가 지나면 한 번에 저장하고, 앱을 다시 켜도 진행 중이던 기록을 이어 가게 했습니다.' },
@@ -110,8 +117,8 @@ window.PROJECTS = [
       { name: 'React', icon: 'react' },
       { name: 'TypeScript', icon: 'typescript' },
       { name: 'Tailwind CSS', icon: 'tailwindcss' },
-      { name: 'SQLite' },
-      { name: 'D3 (d3-geo)' },
+      { name: 'SQLite', icon: 'sqlite' },
+      { name: 'D3 (d3-geo)', icon: 'd3' },
     ],
     cover: 'assets/projects/tripcanvas-0.webp',
     links: [{ label: 'GitHub', href: 'https://github.com/leekyounghwan/TripCanvas' }],
@@ -140,10 +147,10 @@ window.PROJECTS = [
     role: 'TODO: 맡은 역할',
     team: '2명',
     stack: [
-      { name: 'HTML' },
-      { name: 'CSS' },
-      { name: 'JavaScript' },
-      { name: 'MediaPipe' },
+      { name: 'HTML', icon: 'html5' },
+      { name: 'CSS', icon: 'css' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'MediaPipe', icon: 'mediapipe' },
     ],
     cover: 'assets/projects/watchman-0.webp',
     links: [{ label: 'GitHub', href: 'https://github.com/andy051127/watchman' }],
@@ -164,23 +171,50 @@ window.PROJECTS = [
     gallery: ['assets/projects/watchman-0.webp', 'assets/projects/watchman-1.webp', 'assets/projects/watchman-2.webp', 'assets/projects/watchman-3.webp', 'assets/projects/watchman-4.webp'],
   },
   {
-    // TODO: Pik-cha 내용을 채워 주세요
     slug: 'pikcha',
     kind: 'web',
-    name: '',
-    title: 'Pik-cha',
-    summary: '한 줄 소개를 적어 주세요.',
-    period: '',
-    role: '',
+    name: 'Pik-cha',
+    title: '셀프 포토부스 시스템',
+    summary: '웨이팅부터 촬영, 인화, 문자 알림까지 잇는 셀프 포토부스 시스템.',
+    period: '2026',
+    role: '프론트엔드',
     team: '',
-    stack: [],
+    stack: [
+      { name: 'HTML', icon: 'html5' },
+      { name: 'CSS', icon: 'css' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'AWS Lambda', icon: 'aws' },
+      { name: 'DynamoDB', icon: 'dynamodb' },
+      { name: 'S3', icon: 'aws' },
+    ],
     cover: 'assets/projects/pikcha-0.webp',
     links: [],
-    overview: [],
-    features: [],
-    my: [],
-    challenges: [],
-    results: [],
+    overview: [
+      '행사장 포토부스는 줄이 길어지면 손님은 언제 차례가 오는지 몰라 자리를 뜨지 못하고, 운영진은 대기 순서와 인화 상태를 손으로 챙겨야 합니다.',
+      'Pik-cha 는 QR 웨이팅 등록부터 DSLR 촬영, 프레임 선택, 인화, 문자 알림까지를 한 흐름으로 묶어 손님은 기다리는 동안 자유롭게 움직이고, 운영진은 대시보드 하나로 현장을 관리하게 만든 셀프 포토부스 시스템입니다.',
+    ],
+    features: [
+      { title: 'QR 웨이팅 등록', desc: 'QR 을 찍거나 키오스크에서 학과·이름·전화번호·인원을 입력하면 입장 번호와 앞에 남은 팀 수, 예상 대기 시간을 바로 알려 줍니다.' },
+      { title: '촬영과 바로 인화', desc: '부스에서 순번만 입력하면 DSLR 로 4컷을 찍고, 프레임을 골라 그 자리에서 인화합니다.' },
+      { title: '자동 호출과 문자 알림', desc: '촬영이 끝나면 다음 팀을 자동으로 부르고, 인화가 끝나면 문자로 알려 줍니다.' },
+      { title: '운영 대시보드', desc: '웨이팅 리스트와 사진 인화 관리 화면에서 대기·촬영·인화 상태를 한눈에 보고, 재인쇄와 문자 재발송, 취소를 처리합니다.' },
+    ],
+    my: [
+      '손님용 웨이팅 등록 화면과 등록 완료 화면 구현 (입장 번호, 앞 대기 팀 수, 예상 대기 시간 안내)',
+      '입력값 검증: 필수 항목과 전화번호 형식이 맞을 때만 등록 버튼을 켜고, 인원은 1–8명 안에서 버튼으로 조절',
+      '현재 대기 팀 수를 주기적으로 받아 와 키오스크 화면에 실시간으로 반영',
+      '관리자 웨이팅 리스트 화면: 대기중·호출됨·촬영중·촬영완료·인화완료·취소됨 상태를 색 배지로 구분하고, 상태에 따라 SMS 재발송·취소 버튼을 켜고 끄기',
+      '사진 인화 관리 화면: 오늘·누적 인화 수와 인화 상태, 문자 발송 여부를 표시하고 재인쇄·SMS 재발송 연결',
+      '목록의 전화번호를 가운데 자리 가림(010-****-1234)으로 표시해 현장 화면의 개인정보 노출 방지',
+    ],
+    challenges: [
+      { title: '현장에서 계속 바뀌는 대기 현황', problem: '등록, 호출, 촬영, 인화가 동시에 일어나 화면을 새로고침하지 않으면 손님과 운영진이 보는 대기 수와 상태가 금방 어긋났습니다.', solution: '대기 현황과 목록을 일정 간격으로 다시 받아 바뀐 부분만 다시 그리게 해, 키오스크와 대시보드가 새로고침 없이 같은 상태를 보여 주게 했습니다.' },
+      { title: '키오스크 입력 실수', problem: '여러 사람이 줄 서서 빠르게 입력하다 보니 빈칸이나 잘못된 전화번호로 등록되면 문자 알림이 가지 않았습니다.', solution: '항목마다 형식을 확인해 모두 맞을 때만 등록 버튼을 활성화하고, 인원은 직접 입력 대신 −/+ 버튼과 최대 인원 안내로 받게 했습니다.' },
+    ],
+    results: [
+      '2026 신구 EXPO 현장 운영',
+    ],
     gallery: ['assets/projects/pikcha-0.webp', 'assets/projects/pikcha-1.webp', 'assets/projects/pikcha-2.webp', 'assets/projects/pikcha-3.jpg', 'assets/projects/pikcha-5.jpg'],
   },
 ];
