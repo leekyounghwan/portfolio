@@ -34,7 +34,7 @@
   --bg: #fcfbf8;
   --tint: rgba(40, 32, 20, .035);
   --ink: #111111;
-  --accent: #e67e3a;   /* 로고 별 (Nova icon-81 원본 색) */
+  --accent: var(--ink);   /* 로고 별: 글자와 같은 먹색 (원본 주황 #e67e3a 는 사이트 톤과 안 맞아 뺌) */
   --ink-2: #3a3a3a;
   --muted: #8a8a8a;
   --faint: #d4d4d4;
@@ -592,6 +592,10 @@ button.ulink { background: none; border: 0; padding: 0; font: inherit; cursor: p
 }
 .pd-stack li:not(:has(img)) { padding-left: 16px; }
 .pd-stack img { width: 22px; height: 22px; object-fit: contain; }
+.pd-shots { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 260px)); gap: 16px; }
+.pd-shot { margin: 0; }
+.pd-shot img { display: block; width: 100%; height: auto; border-radius: 18px; background: #f6f5f1; }
+.pd-shot figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); word-break: keep-all; }
 .pd-issues { display: grid; gap: 14px; }
 .pd-issue { padding: 24px; border-radius: 18px; background: #f6f5f1; }
 .pd-issue h3 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.02em; word-break: keep-all; }
@@ -615,6 +619,7 @@ button.ulink { background: none; border: 0; padding: 0; font: inherit; cursor: p
 .pd-nav-next:hover .pd-next-title { transform: translateX(8px); }
 @media (max-width: 640px) {
   .pd-nav { grid-template-columns: 1fr; }
+  .pd-shots { grid-template-columns: 1fr 1fr; gap: 12px; }
   .pd-nav-prev { padding-right: 0; border-right: 0; border-bottom: 1px solid var(--line); }
 }
 

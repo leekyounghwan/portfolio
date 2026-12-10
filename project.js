@@ -70,13 +70,19 @@
           <div><dt>해결</dt><dd>${esc(c.solution)}</dd></div>
         </dl>
       </article>`).join('')}</div>` : '';
+  // 결과 사진(필드 테스트 등): 글 목록 아래에 캡션과 함께 놓는다
+  const resultShots = p.resultShots?.length ? `<div class="pd-shots">${p.resultShots.map((s) => `
+      <figure class="pd-shot">
+        <img src="${esc(s.src)}" alt="${esc(s.caption)}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async">
+        <figcaption>${esc(s.caption)}</figcaption>
+      </figure>`).join('')}</div>` : '';
   $('pdBody').innerHTML = [
     sec('overview', '개요', overview),
     sec('features', '주요 기능', features),
     sec('stack', '기술', stack),
     sec('my', '맡은 일', ul(p.my)),
     sec('challenges', '문제와 해결', challenges),
-    sec('results', '결과', ul(p.results)),
+    sec('results', '결과', ul(p.results) + resultShots),
   ].join('');
 
   // ----- 첫 화면 목업 넘기기: 처음과 끝에서는 멈춘다 -----
