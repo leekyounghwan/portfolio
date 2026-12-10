@@ -369,6 +369,72 @@ document.querySelectorAll('.pshow:not(.pstatic)').forEach((root) => {
 
 // ----- 커서가 다가오면 글자가 하나씩 자석처럼 비켜났다가 돌아온다 (첫 화면 + 섹션 제목) -----
 // title: 글자 크기를 잴 요소, lines: 글자로 나눌 span 들, area: 커서를 듣는 범위, ready: 움직여도 되는지
+// ----- 첫 화면: "Portfolio" 의 마지막 o 가 오른쪽 빈자리로 굴러갔다 돌아온다 -----
+// o 는 옆으로 긴 타원이라, 반 바퀴(180°) 구르는 거리 = 타원 둘레의 절반.
+// 도는 동안 바닥에서 중심까지 높이가 바뀌므로 그만큼 들어 올려 바닥에 붙어 구르게 한다
+function rollLastO(title, line) {
+  if (!line) return;
+  // 커서 모션으로 글자가 이미 나뉘었으면 마지막 글자를 쓰고, 아니면 마지막 글자만 감싼다
+  let host = line.querySelector('.ch:last-child');
+  if (!host) {
+    const node = line.firstChild; const text = node.textContent;
+    const range = document.createRange();
+    range.setStart(node, text.length - 1); range.setEnd(node, text.length);
+    const before = range.getBoundingClientRect().left;
+    node.textContent = text.slice(0, -1);
+    host = document.createElement('span'); host.textContent = text.slice(-1);
+    line.appendChild(host);
+    host.style.display = 'inline-block';
+    const d = before - host.getBoundingClientRect().left;   // 감싸며 사라진 커닝을 되돌린다
+    if (Math.abs(d) > 0.1) host.style.marginLeft = `${(d / parseFloat(getComputedStyle(title).fontSize)).toFixed(4)}em`;
+  }
+  const inner = document.createElement('span');
+  inner.className = 'roll-o-in'; inner.textContent = host.textContent;
+  host.textContent = ''; host.appendChild(inner);
+
+  // o 잉크의 크기와 가운데를 잰다 (회전 중심을 상자 가운데가 아니라 잉크 가운데에 둔다)
+  const cs = getComputedStyle(inner); const fs = parseFloat(cs.fontSize);
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+  const m = ctx.measureText(inner.textContent);
+  const mark = document.createElement('span');   // 기준선 위치를 재는 0 크기 표시
+  mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+  inner.appendChild(mark);
+  const base = mark.getBoundingClientRect().top; mark.remove();
+  const box = inner.getBoundingClientRect();
+  const ox = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+  const oy = base - box.top - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  inner.style.transformOrigin = `${(ox / fs).toFixed(4)}em ${(oy / fs).toFixed(4)}em`;
+
+  const a = (m.actualBoundingBoxRight + m.actualBoundingBoxLeft) / 2 / fs;    // 가로 반지름 (em)
+  const b = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 2 / fs; // 세로 반지름 (em)
+  const D = Math.PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b))) / 2; // 둘레의 절반 (라마누잔 근사)
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const pose = (s) => {   // s: 0(제자리) → 1(반 바퀴 굴러간 자리)
+    const th = s * Math.PI;
+    const lift = Math.hypot(a * Math.sin(th), b * Math.cos(th)) - b;   // 바닥에서 중심까지 높이가 는 만큼
+    return `translate(${(s * D).toFixed(4)}em, ${(-lift).toFixed(4)}em) rotate(${(th * 180 / Math.PI).toFixed(2)}deg)`;
+  };
+  // 7초 한 주기: 쉼 → 굴러감 → 쉼 → 돌아옴 → 쉼
+  const frames = [];
+  const move = (from, to, out) => {
+    for (let i = 0; i <= 24; i++) {
+      const p = i / 24; const s = ease(p);
+      frames.push({ offset: from + (to - from) * p, transform: pose(out ? s : 1 - s) });
+    }
+  };
+  frames.push({ offset: 0, transform: pose(0) });
+  move(0.10, 0.38, true);
+  move(0.58, 0.86, false);
+  frames.push({ offset: 1, transform: pose(0) });
+
+  const start = () => inner.animate(frames, { duration: 7000, delay: 800, iterations: Infinity });
+  if (title.classList.contains('is-risen')) start();
+  else new MutationObserver((_, ob) => {
+    if (title.classList.contains('is-risen')) { ob.disconnect(); start(); }
+  }).observe(title, { attributes: true, attributeFilter: ['class'] });
+}
+
 function magnetize({ title, lines, area, ready = () => true }) {
   // 글자마다 감싼다 (읽기 프로그램은 title 의 aria-label 을 읽는다).
   // 감싸면 글자 사이 커닝이 사라지므로, 감싸기 전 글자 자리를 재 두었다가 그 차이를 margin 으로 되돌린다
@@ -460,9 +526,12 @@ function magnetize({ title, lines, area, ready = () => true }) {
 
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!fine.matches || still.matches) return;
+  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  const roll = () => { if (!still.matches) rollLastO(title, lines.at(-1)); };
+  if (!fine.matches || still.matches) { fontsReady.then(roll); return; }
 
   magnetize({ title, lines, area: hero, ready: () => title.classList.contains('is-risen') });
+  fontsReady.then(roll);   // magnetize 가 글자를 나눈 뒤에 (같은 약속에 먼저 걸었으므로 먼저 돈다)
 
   // 섹션 제목(About · Projects · Contact): 제목 글자를 한 겹 감싸 같은 방식으로 움직인다
   document.querySelectorAll('.block-head h2').forEach((h2) => {
