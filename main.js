@@ -1,8 +1,4 @@
-// 연도별 히스토리 — TODO: 본인 히스토리로 바꿔주세요 (개수는 자유)
-// year 없이 적은 항목은 앞뒤 연도 사이의 작은 점으로 들어갑니다. 적은 순서대로 호에 놓여요.
-//   예) { year: '2021', ... },
-//       { title: '첫 팀 프로젝트', desc: '교내 해커톤 우수상' },   ← 2021과 2023 사이
-//       { year: '2023', ... },
+// 히스토리
 const HISTORY = [
   { year: '2020', title: '', desc: '' },
   { title: '완산고등학교 졸업', desc: '' },
@@ -31,7 +27,7 @@ const HISTORY = [
 ];
 
 const STEP_DEG = 17;        // 연도 사이의 호 각도
-const STEP_VH = 70;         // 연도 하나당 스크롤 길이(vh)
+const STEP_VH = 60;         // 연도 하나당 스크롤 길이
 
 const track = document.getElementById('historyTrack');
 const stage = document.getElementById('stage');
@@ -40,7 +36,7 @@ const list = document.getElementById('years');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N = HISTORY.length;
 
-// ----- render -----
+// render
 const dots = [];
 const items = HISTORY.map((h, i) => {
   const dot = document.createElement('span');
@@ -72,8 +68,8 @@ count.className = 'history-count';
 count.setAttribute('aria-live', 'polite');
 stage.appendChild(count);
 
-// 넓은 화면: 페이지는 그냥 내려가고, 히스토리 위에 커서를 두고 휠을 굴릴 때만 연도가 돈다
-// 좁은 화면(터치): 히스토리 칸(track)이 고정되고 페이지 스크롤로 연도를 돌린다
+// 넓은 화면의 경우 히스토리 위 커서 스크롤로 연도 확인
+// 좁은 화면의 경우 히스토리를 고정시켜 스크롤로 연도 확인
 const historyBox = document.getElementById('history');
 const narrowMQ = matchMedia('(max-width: 900px)');
 const wheelMode = () => !narrowMQ.matches;
@@ -95,7 +91,7 @@ function applyMode() {
 }
 applyMode();
 
-// ----- scroll → progress -----
+// scroll → progress
 let target = 0, current = 0, raf = 0, geo = null;
 
 function measure() {
@@ -111,7 +107,7 @@ function measure() {
 }
 
 function readScroll() {
-  if (wheelMode()) return; // 넓은 화면은 휠이 target을 정한다
+  if (wheelMode()) return; // 넓은 화면은 휠이 target을 정함
   const el = track;
   const rect = el.getBoundingClientRect();
   const range = el.offsetHeight - innerHeight;
@@ -185,8 +181,8 @@ function goTo(i) {
 addEventListener('scroll', kick, { passive: true });
 addEventListener('resize', () => { measure(); readScroll(); current = target; draw(); });
 
-// 넓은 화면: 히스토리 위에서 굴린 휠만 연도를 돌린다. 끝에 닿으면 페이지가 이어서 내려간다
-const WHEEL_STEP = 220; // 연도 한 칸에 필요한 휠 거리(px)
+// 넓은 화면의 히스토리가 끝에 닿으면 페이지가 이어서 내려감
+const WHEEL_STEP = 220; // 연도 한 칸에 필요한 휠 거리
 let wheelLock = 0, settle = 0;
 historyBox.addEventListener('wheel', (e) => {
   if (!wheelMode() || e.ctrlKey) return;
@@ -204,7 +200,7 @@ historyBox.addEventListener('wheel', (e) => {
   if (!raf) raf = requestAnimationFrame(tick);
 }, { passive: false });
 
-// 키보드: 히스토리 안에서 위/아래 화살표로 이동
+// 키보드 이용 시 히스토리 안에서 위/아래 화살표로 이동
 historyBox.addEventListener('keydown', (e) => {
   if (!wheelMode() || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
   e.preventDefault();
@@ -219,7 +215,7 @@ readScroll();
 current = target;
 draw();
 
-// ----- 기술 스택: 숙련도 필터 -----
+// 기술 스택
 (() => {
   const box = document.querySelector('.stack-filter');
   const grid = document.querySelector('.stack-grid');
