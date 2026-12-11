@@ -15,7 +15,7 @@
   <link rel="preload" href="assets/fonts/gc-rota-pro-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/chunko-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/kurdis-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=65">
+  <link rel="stylesheet" href="style.css?v=69">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -64,8 +64,13 @@
             </div>
             <ul class="profile-links">
               <li><a class="ulink" href="https://github.com/leekyounghwan" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a class="ulink" href="https://www.linkedin.com/in/devleekh/" target="_blank" rel="noopener">LinkedIn</a></li>
               <li><button type="button" class="ulink copy-mail" data-copy="devleeekh@gmail.com" aria-label="이메일 주소 복사: devleeekh@gmail.com">Email</button><span class="copy-note" role="status" aria-live="polite"></span></li>
             </ul>
+            </div>
+            <div class="profile-bio profile-more">
+              <p>보기 좋은 화면에서 멈추지 않고, 만든 것이 안정적으로 배포되고 운영되는 과정까지 책임지는 개발자를 목표로 합니다. 웹과 앱을 기획부터 배포까지 직접 만들어 왔습니다.</p>
+              <p>육군 부사관으로 복무하고 컴퓨터소프트웨어과 학회장과 학회연합회 부학연장을 맡으며 팀을 이끄는 <strong class="bio-key">리더십</strong>을 길렀고, 해외 어학연수와 봉사를 통해 낯선 환경에서도 사람들과 <strong class="bio-key">소통</strong>하는 법을 배웠습니다.</p>
             </div>
           </div>
         </div>
@@ -123,6 +128,7 @@
               <h4 class="stack-label" id="sg-3"><span>03</span>Backend</h4>
               <ul class="stack-list">
                 <li tabindex="0" data-level="main" class="tech"><span class="tech-ic"><img src="assets/icons/python.svg" alt="" width="40" height="40"></span><span class="tech-name">Python</span><span class="lv lv-main">주력</span></li>
+                <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/java.svg" alt="" width="30" height="40"></span><span class="tech-name">Java</span><span class="lv lv-try">써 봄</span></li>
                 <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/fastapi.svg" alt="" width="40" height="40"></span><span class="tech-name">FastAPI</span><span class="lv lv-try">써 봄</span></li>
                 <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/spring.svg" alt="" width="40" height="40"></span><span class="tech-name">Spring Boot</span><span class="lv lv-try">써 봄</span></li>
                 <li tabindex="0" data-level="try" class="tech"><span class="tech-ic"><img src="assets/icons/firebase.svg" alt="" width="32" height="40"></span><span class="tech-name">Firebase</span><span class="lv lv-try">써 봄</span></li>
@@ -179,7 +185,7 @@
             </li>
             <li class="cert">
               <span class="cert-date">2020</span>
-              <span class="cert-title"><span class="cert-name">운전면허 1종 보통</span><span class="cert-org">전북지방경찰청</span></span>
+              <span class="cert-title"><span class="cert-name">운전면허 1종 보통</span><span class="cert-org">전북특별자치도경찰청</span></span>
             </li>
             <li class="cert">
               <span class="cert-date">2020</span>
@@ -205,7 +211,7 @@
         <ul class="cert-list award-list">
           <li class="cert award">
             <span class="cert-date">2026</span>
-            <span class="cert-title"><span class="cert-name">AI 챌린지 부문 수상 — HA‘WE 논문</span><span class="cert-org">KAICTS 학술대회</span></span>
+            <span class="cert-title"><span class="cert-name">AI 챌린지 부문 우수상 — HA‘WE 논문</span><span class="cert-org">(사)부산인공지능융합기술협회장상 · KAICTS 학술대회</span></span>
           </li>
           <li class="cert award">
             <span class="cert-date">2025</span>
@@ -216,36 +222,36 @@
 
       <div class="gallery" aria-label="사진">
         <ul class="gallery-track">
-          <li class="gallery-item"><img src="assets/gallery/photo-01.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"></li>
-          <li class="gallery-item"><img src="assets/gallery/photo-02.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></li>
-          <li class="gallery-item"><img src="assets/gallery/photo-03.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></li>
-          <li class="gallery-item"><video width="1920" height="1080" muted autoplay loop playsinline preload="metadata" aria-hidden="true">
+          <li class="gallery-item"><img src="assets/gallery/photo-01.jpg" alt="" draggable="false" width="960" height="720" loading="lazy" decoding="async"></li>
+          <li class="gallery-item"><img src="assets/gallery/photo-02.jpg" alt="" draggable="false" width="720" height="960" loading="lazy" decoding="async"></li>
+          <li class="gallery-item"><img src="assets/gallery/photo-03.jpg" alt="" draggable="false" width="720" height="960" loading="lazy" decoding="async"></li>
+          <li class="gallery-item"><video width="1920" height="1080" muted autoplay loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-hidden="true">
             <source src="assets/gallery/video-01.mp4" type='video/mp4; codecs="hvc1"'>
             <source src="assets/gallery/video-01.web.mp4" type="video/mp4">
           </video></li>
-          <li class="gallery-item"><img src="assets/gallery/photo-04.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></li>
-          <li class="gallery-item"><img src="assets/gallery/photo-05.jpg" alt="" width="1079" height="720" loading="lazy" decoding="async"></li>
-          <li class="gallery-item"><video width="1920" height="1080" muted autoplay loop playsinline preload="metadata" aria-hidden="true">
+          <li class="gallery-item"><img src="assets/gallery/photo-04.jpg" alt="" draggable="false" width="720" height="960" loading="lazy" decoding="async"></li>
+          <li class="gallery-item"><img src="assets/gallery/photo-05.jpg" alt="" draggable="false" width="1079" height="720" loading="lazy" decoding="async"></li>
+          <li class="gallery-item"><video width="1920" height="1080" muted autoplay loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-hidden="true">
             <source src="assets/gallery/video-06.mp4" type='video/mp4; codecs="hvc1"'>
             <source src="assets/gallery/video-06.web.mp4" type="video/mp4">
           </video></li>
-          <li class="gallery-item"><img src="assets/gallery/photo-06.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></li>
-          <li class="gallery-item"><video width="1080" height="1920" muted autoplay loop playsinline preload="metadata" aria-hidden="true">
+          <li class="gallery-item"><img src="assets/gallery/photo-06.jpg" alt="" draggable="false" width="720" height="960" loading="lazy" decoding="async"></li>
+          <li class="gallery-item"><video width="1080" height="1920" muted autoplay loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-hidden="true">
             <source src="assets/gallery/video-03.mp4" type='video/mp4; codecs="hvc1"'>
             <source src="assets/gallery/video-03.web.mp4" type="video/mp4">
           </video></li>
-          <li class="gallery-item"><img src="assets/gallery/photo-07.jpg" alt="" width="540" height="720" loading="lazy" decoding="async"></li>
-          <li class="gallery-item"><video width="1920" height="1080" muted autoplay loop playsinline preload="metadata" aria-hidden="true">
+          <li class="gallery-item"><img src="assets/gallery/photo-07.jpg" alt="" draggable="false" width="540" height="720" loading="lazy" decoding="async"></li>
+          <li class="gallery-item"><video width="1920" height="1080" muted autoplay loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-hidden="true">
             <source src="assets/gallery/video-02.mp4" type='video/mp4; codecs="hvc1"'>
             <source src="assets/gallery/video-02.web.mp4" type="video/mp4">
           </video></li>
-          <li class="gallery-item"><img src="assets/gallery/photo-08.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></li>
-          <li class="gallery-item"><video width="1080" height="1920" muted autoplay loop playsinline preload="metadata" aria-hidden="true">
+          <li class="gallery-item"><img src="assets/gallery/photo-08.jpg" alt="" draggable="false" width="720" height="960" loading="lazy" decoding="async"></li>
+          <li class="gallery-item"><video width="1080" height="1920" muted autoplay loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-hidden="true">
             <source src="assets/gallery/video-04.mp4" type='video/mp4; codecs="hvc1"'>
             <source src="assets/gallery/video-04.web.mp4" type="video/mp4">
           </video></li>
-          <li class="gallery-item"><img src="assets/gallery/photo-09.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></li>
-          <li class="gallery-item"><video width="1080" height="1920" muted autoplay loop playsinline preload="metadata" aria-hidden="true">
+          <li class="gallery-item"><img src="assets/gallery/photo-09.jpg" alt="" draggable="false" width="720" height="960" loading="lazy" decoding="async"></li>
+          <li class="gallery-item"><video width="1080" height="1920" muted autoplay loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-hidden="true">
             <source src="assets/gallery/video-05.mp4" type='video/mp4; codecs="hvc1"'>
             <source src="assets/gallery/video-05.web.mp4" type="video/mp4">
           </video></li>
@@ -292,7 +298,7 @@
               <div class="ps-nav">
                 <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 프로젝트" data-tip="이전 프로젝트">←</button>
                 <button type="button" class="ps-btn" data-dir="1" aria-label="다음 프로젝트" data-tip="다음 프로젝트">→</button>
-                <a class="ps-link ps-more" href="project.html?p=hawe">자세히 보기 <span aria-hidden="true">→</span></a>
+                <a class="ps-link ps-more" href="project.html?p=hawe">자세히 보기</a>
               </div>
             </div>
             <div class="ps-stage">
@@ -377,7 +383,7 @@
               <div class="ps-nav">
                 <button type="button" class="ps-btn" data-dir="-1" aria-label="이전 프로젝트" data-tip="이전 프로젝트">←</button>
                 <button type="button" class="ps-btn" data-dir="1" aria-label="다음 프로젝트" data-tip="다음 프로젝트">→</button>
-                <a class="ps-link ps-more" href="project.html?p=tripcanvas">자세히 보기 <span aria-hidden="true">→</span></a>
+                <a class="ps-link ps-more" href="project.html?p=tripcanvas">자세히 보기</a>
               </div>
             </div>
             <div class="ps-stage">
@@ -442,7 +448,7 @@
                 </li>
               </ul>
               <div class="ps-nav">
-                <a class="ps-link" href="assets/papers/hawe-kaicts-2026.pdf" target="_blank" rel="noopener">논문 PDF 보기 <span aria-hidden="true">↗</span></a>
+                <a class="ps-link" href="assets/papers/hawe-kaicts-2026.pdf" target="_blank" rel="noopener">논문 PDF 보기</a>
               </div>
             </div>
             <div class="ps-stage">
@@ -475,6 +481,7 @@
 
   <footer class="foot">
     <div class="wrap">
+      <small class="foot-copy">©2026 devleeekh. All Rights Reserved.</small>
       <a class="ulink" href="#top">Back to top ↑</a>
     </div>
   </footer>

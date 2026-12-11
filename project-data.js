@@ -26,7 +26,7 @@ window.PROJECTS = [
     cover: 'assets/projects/hawe-0.png',
     links: [
       { label: '논문 PDF', href: 'assets/papers/hawe-kaicts-2026.pdf' },
-      { label: 'GitHub', href: 'https://github.com/' },
+      { label: 'GitHub', href: 'https://github.com/Maenghansoo1/Sapphire' },
     ],
     overview: [
       '청년의 사회적 고립이 커지는 가운데, 연락할 구실이 없거나 형식이 부담스러우면 메신저가 있어도 접촉은 잘 늘지 않습니다.',
@@ -215,7 +215,7 @@ window.PROJECTS = [
       { name: 'S3', icon: 'aws' },
     ],
     cover: 'assets/projects/pikcha-0.webp',
-    links: [],
+    links: [{ label: 'GitHub', href: 'https://github.com/andy051127/pik-cha' }],
     overview: [
       '행사장 포토부스는 줄이 길어지면 손님은 언제 차례가 오는지 몰라 자리를 뜨지 못하고, 운영진은 대기 순서와 인화 상태를 손으로 챙겨야 합니다.',
       'Pik-cha 는 QR 웨이팅 등록부터 DSLR 촬영, 프레임 선택, 인화, 문자 알림까지를 한 흐름으로 묶어 손님은 기다리는 동안 자유롭게 움직이고, 운영진은 대시보드 하나로 현장을 관리하게 만든 셀프 포토부스 시스템입니다.',
@@ -259,7 +259,7 @@ window.PROJECTS = [
       { name: 'JavaScript', icon: 'javascript' },
     ],
     cover: 'assets/projects/portfolio-0.webp',
-    links: [],
+    links: [{ label: 'GitHub', href: 'https://github.com/leekyounghwan/portfolio' }],
     overview: [
       '템플릿으로 만든 포트폴리오는 내용은 담겨도, 디자인을 좋아하는 개발자라는 점까지 보여 주기는 어려웠습니다.',
       '그래서 소개, 연도별 히스토리, 기술 스택, 프로젝트, 논문을 한 페이지에 담은 포트폴리오를 프레임워크나 빌드 도구 없이 HTML · CSS · JavaScript 만으로 직접 설계하고 만들었습니다.',

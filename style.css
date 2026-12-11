@@ -236,7 +236,7 @@ button.ulink { background: none; border: 0; padding: 0; font: inherit; cursor: p
 }
 .profile-inner {
   height: 100%;
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; align-content: center;
   padding: 0 40px 0 max(var(--pad), calc((100vw - 1440px) / 2 + var(--pad)));
 }
 .about-history { position: relative; min-height: 0; }
@@ -262,13 +262,23 @@ button.ulink { background: none; border: 0; padding: 0; font: inherit; cursor: p
 .profile-name { font-size: clamp(24px, 2vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 .profile-role { margin-top: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--muted); }
 .profile-bio { margin-top: 16px; display: grid; gap: 10px; color: var(--ink-2); font-size: 16px; line-height: 1.65; word-break: keep-all; }
+/* 사진 아래로 이어지는 소개: 사진·이름 두 칸을 가로질러 놓는다 */
+.profile-more { grid-column: 1 / -1; margin-top: 0; font-size: 15px; }
 /* 소개 문장 속 이름: 굵게 + 형광펜 밑줄 */
 .bio-name {
   color: var(--ink); font-weight: 800; font-size: 1.12em; letter-spacing: -.01em; padding: 0 2px;
   background: linear-gradient(transparent 58%, rgba(255, 214, 10, .55) 58%, rgba(255, 214, 10, .55) 92%, transparent 92%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
+/* 소개 속 핵심어: 이름과 같은 형광펜, 크기는 본문 그대로 */
+.bio-key {
+  color: var(--ink); font-weight: 700; padding: 0 2px;
+  background: linear-gradient(transparent 58%, rgba(255, 214, 10, .55) 58%, rgba(255, 214, 10, .55) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 .profile-links { margin-top: 8px; display: flex; gap: 22px; font-size: 14px; }
+/* 소개 아래 링크: 눌러지는 것임을 알 수 있게 밑줄을 늘 보여 준다 */
+.profile-links .ulink::after { transform: scaleX(1); }
 
 /* ---------- blocks ---------- */
 .block { min-height: 100vh; min-height: 100svh; padding: 120px 0 96px; }
@@ -348,6 +358,8 @@ button.ulink { background: none; border: 0; padding: 0; font: inherit; cursor: p
 }
 /* 높이는 같고 폭은 사진·영상 비율대로 (가로·세로 섞어도 된다) */
 .gallery-item :is(img, video) { display: block; height: 100%; width: auto; object-fit: cover; }
+/* 사진·영상은 보기만: 눌러서 크게 보기·끌기·길게 눌러 메뉴 등 브라우저 기본 동작을 막는다 (멈춤용 hover 는 칸(li)이 받는다) */
+.gallery-item :is(img, video) { pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
 @keyframes gallery-flow { to { transform: translateX(-50%); } }
 
 /* 앱 아이콘: 흰 둥근 사각형 안에 로고, 아래에 이름 */
@@ -534,7 +546,7 @@ button.ulink { background: none; border: 0; padding: 0; font: inherit; cursor: p
 .contact-link:hover span { color: var(--ink); }
 
 .foot { border-top: 1px solid var(--line); }
-.foot .wrap { display: flex; justify-content: flex-end; align-items: center; padding-top: 18px; padding-bottom: 18px; font-size: 13px; color: var(--muted); }
+.foot .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 18px; font-size: 13px; color: var(--muted); }
 
 /* ---------- 프로젝트 상세 페이지 (project.html) ---------- */
 .page-project main { padding-top: 88px; }
@@ -633,6 +645,7 @@ button.ulink { background: none; border: 0; padding: 0; font: inherit; cursor: p
   .profile-inner { display: block; height: auto; padding: 0 var(--pad) 48px; }
   .photo { width: min(220px, 56vw); }
   .profile-name { margin-top: 24px; }
+  .profile-more { margin-top: 24px; }
   .about-history .history-track { height: auto; }
   .about-history .history-stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
   .about-history .year-num { font-size: 34px; }

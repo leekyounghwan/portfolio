@@ -25,7 +25,7 @@
   $('pdMeta').innerHTML = [['기간', p.period], ['역할', p.role], ['팀', p.team]]
     .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('pdLinks').innerHTML = (p.links || []).map((l, n) =>
-    `<a class="${n === 0 ? 'ps-link' : 'pd-link2'}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join('');
+    `<a class="${n === 0 ? 'ps-link' : 'pd-link2'}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
 
   const device = isApp
     ? { cls: 'phone', frame: ['assets/mockup/phone-frame.png', 900, 1860], over: ['assets/mockup/phone-island.png', 258, 75], scr: [1206, 2622] }
