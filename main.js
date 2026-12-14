@@ -557,7 +557,7 @@ document.querySelectorAll('.copy-mail').forEach((btn) => {
   });
 });
 
-// Back to top: 주소에 #top을 남기지 않고 맨 위로
+// 로고(#top) 클릭: 주소에 #top을 남기지 않고 맨 위로
 // html의 scroll-snap이 부드러운 스크롤을 중간에 붙잡지 않도록 스크롤 동안만 끈다
 document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
@@ -573,3 +573,4 @@ document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener('c
   setTimeout(restore, 1500); // scrollend가 없는 브라우저 대비
   scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
 }));
+
