@@ -334,7 +334,7 @@ button.ulink { background: none; border: 0; padding: 0; font: inherit; cursor: p
 .cert-title { line-height: 1.45; }
 .cert-name { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
 .cert-org { font-size: 14px; color: var(--muted); }
-.cert-org::before { content: "·"; margin: 0 8px; }
+.cert-org::before { content: ""; display: inline-block; width: 10px; }
 
 /* 수상 경력: 기술 스택·자격증 아래 한 줄 전체, 자격증과 같은 목록 모양 */
 .awards { padding-top: clamp(64px, 10vh, 112px); }

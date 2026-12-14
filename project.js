@@ -11,7 +11,7 @@
   const label = isApp ? 'App' : 'Web';
   const fullTitle = p.name ? `${p.title} ${p.name}` : p.title;
 
-  document.title = `${fullTitle} — devleeekh Portfolio`;
+  document.title = `${fullTitle} | devleeekh Portfolio`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', p.summary);
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', p.summary);
@@ -19,7 +19,7 @@
   // ----- 첫 화면: 글 + 목업 -----
   $('pdPanel').dataset.kind = p.kind;
   $('pdBack').href = `index.html#${isApp ? 'apps' : 'webs'}`;
-  $('pdKicker').textContent = `${label} · ${p.period}`;
+  $('pdKicker').textContent = `${label} / ${p.period}`;
   $('pdTitle').innerHTML = p.name ? `${esc(p.title)} <span>${esc(p.name)}</span>` : esc(p.title);
   $('pdSummary').textContent = p.summary;
   $('pdMeta').innerHTML = [['기간', p.period], ['역할', p.role], ['팀', p.team]]
