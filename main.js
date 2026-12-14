@@ -1,28 +1,23 @@
-// 히스토리
+// 히스토리 (icon: assets/emoji 의 Noto Emoji 파일 이름, 제목 앞에 붙는다)
 const HISTORY = [
-  { year: '2020', title: '', desc: '' },
-  { title: '완산고등학교 졸업', desc: '' },
   { year: '2021', title: '', desc: '' },
-  { title: '신구대학교 IT소프트웨어과 입학', desc: '' },
-  { year: '2022', title: '', desc: ''},
-  { title: '군입대', desc: '22사단 정보통신대대 수송부' },
+  { icon: ['backpack'], title: '신구대학교 IT소프트웨어과 입학', desc: '' },
   { year: '2023', title: '', desc: ''},
-  { title: '육군 수송 부사관 임관', desc: '' },
+  { icon: ['helmet'], title: '육군 수송 부사관 임관', desc: '2022 입대 ~ 2024 전역' },
   { year: '2024', title: '', desc: '' },
-  { title: '전역', desc: '' },
-  { title: '미국-캐나다 어학연수', desc: '샌디에고-토론토' },
+  { icon: ['flag-us', 'flag-ca'], title: '미국-캐나다 어학연수', desc: '샌디에고-토론토' },
   { year: '2025', title: '', desc: '' },
-  { title: '복학', desc: '' },
-  { title: '포토부스 프로그램', desc: '촬영부터 결과물까지 이어지는 포토부스 프로그램 구현' },
-  { title: 'Tripic 여행 SNS 앱', desc: '여행 경로 기록과 공유, 여행 계획을 한 앱에 담은 Flutter 앱 개발' },
+  { icon: ['backpack'], title: '복학', desc: '' },
+  { icon: ['desktop'], title: '포토부스 프로그램 - Pik-cha', desc: '촬영부터 결과물까지 이어지는 포토부스 프로그램 구현' },
+  { icon: ['phone'], title: '여행 SNS 앱 - Tripic', desc: '여행 경로 기록과 공유, 여행 계획을 한 앱에 담은 Flutter 앱 개발' },
   { year: '2026', title: '', desc: '' },
-  { title: '컴퓨터소프트웨어과 학회장', desc: '' },
-  { title: '학회연합회 부학연장', desc: '' },
-  { title: '포토부스 프로그램 고도화', desc: '2025년에 만든 포토부스 프로그램을 다듬고 기능을 넓힌 후속 작업' },
-  { title: '학습 몰입도 분석 솔루션', desc: '학습 중 몰입도를 분석하고 실시간으로 행동을 교정해 주는 솔루션 개발' },
-  { title: '해외봉사', desc: '말레이시아 쿠알라룸푸르 난민학교' },
-  { title: 'AI 관계 유지 앱', desc: '관계에 맞춘 AI 미션으로 소중한 사이를 이어 가는 앱 개발' },
-  { title: '여행 계획과 아카이브 웹', desc: '여행 계획을 세우고 다녀온 여행을 한곳에 모아 두는 웹 개발' },
+  { icon: ['backpack'], title: '컴퓨터소프트웨어과 학회장', desc: '' },
+  { icon: ['backpack'], title: '학회연합회 부학연장', desc: '' },
+  { icon: ['desktop'], title: '포토부스 프로그램 고도화 - Pik-cha', desc: '2025년에 만든 포토부스 프로그램을 다듬고 기능을 넓힌 후속 작업' },
+  { icon: ['desktop'], title: '학습 몰입도 분석 솔루션 - Watchman', desc: '학습 중 몰입도를 분석하고 실시간으로 행동을 교정해 주는 솔루션 개발' },
+  { icon: ['flag-my'], title: '해외봉사', desc: '말레이시아 쿠알라룸푸르 난민학교' },
+  { icon: ['phone'], title: 'AI 관계 유지 앱 - HA‘WE', desc: '관계에 맞춘 AI 미션으로 소중한 사이를 이어 가는 앱 개발' },
+  { icon: ['desktop'], title: '여행 계획과 아카이브 웹 - TripCanvas', desc: '여행 계획을 세우고 다녀온 여행을 한곳에 모아 두는 웹 개발' },
 
 ];
 
@@ -53,7 +48,7 @@ const items = HISTORY.map((h, i) => {
     <button class="year-btn" type="button" aria-label="${mid ? text : `${h.year}년: ${text}`}">
       <span class="year-num">${mid ? '' : h.year}</span>
     </button>
-    <div class="year-detail"><strong>${h.title}</strong><span>${h.desc}</span></div>`;
+    <div class="year-detail"><strong>${(h.icon || []).map((e) => `<img class="year-emoji" src="assets/emoji/${e}.svg" alt="" width="20" height="20">`).join('')}${h.title}</strong><span>${h.desc}</span></div>`;
   li.querySelector('button').addEventListener('click', () => goTo(i));
   list.appendChild(li);
   return {

@@ -1,15 +1,27 @@
 [
   {
-    "file": "java.svg",
-    "icon": "logos:java",
-    "name": "Java",
+    "file": "aws-lambda.svg",
+    "icon": "logos:aws-lambda",
+    "name": "Aws Lambda",
     "kind": "colour",
     "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
     "author": "Gil Barbara",
     "licence": "CC0-1.0",
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
-    "markUrl": "https://www.java.com/"
+    "markUrl": "https://aws.amazon.com/lambda/"
+  },
+  {
+    "file": "aws-s3.svg",
+    "icon": "logos:aws-s3",
+    "name": "Aws S",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://aws.amazon.com/s3/"
   },
   {
     "file": "aws.svg",
@@ -24,6 +36,50 @@
     "markUrl": "https://aws.amazon.com/"
   },
   {
+    "file": "bedrock.svg",
+    "icon": "AWS Architecture Icons: Arch_Amazon-Bedrock_48",
+    "name": "Amazon Bedrock",
+    "kind": "colour",
+    "source": "aws-icons@3.3.0 (official AWS Architecture Icons)",
+    "author": "Amazon Web Services",
+    "licence": "AWS Architecture Icons terms",
+    "url": "https://aws.amazon.com/architecture/icons/",
+    "trademark": true
+  },
+  {
+    "file": "css.svg",
+    "icon": "logos:css",
+    "name": "CSS",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
+  },
+  {
+    "file": "d3.svg",
+    "icon": "logos:d3",
+    "name": "D3.js",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
+  },
+  {
+    "file": "dart.svg",
+    "icon": "logos:dart",
+    "name": "Dart",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
+  },
+  {
     "file": "docker.svg",
     "icon": "logos:docker-icon",
     "name": "Docker",
@@ -34,6 +90,17 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://www.docker.com/"
+  },
+  {
+    "file": "dynamodb.svg",
+    "icon": "logos:aws-dynamodb",
+    "name": "Amazon DynamoDB",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
   },
   {
     "file": "fastapi.svg",
@@ -60,6 +127,28 @@
     "markUrl": "https://www.figma.com/"
   },
   {
+    "file": "firebase.svg",
+    "icon": "logos:firebase-icon",
+    "name": "Firebase",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
+  },
+  {
+    "file": "flutter.svg",
+    "icon": "logos:flutter-icon",
+    "name": "Flutter",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
+  },
+  {
     "file": "git.svg",
     "icon": "logos:git-icon",
     "name": "Git",
@@ -82,6 +171,73 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://github.com/"
+  },
+  {
+    "file": "googlemaps.svg",
+    "icon": "logos:google-maps",
+    "name": "Google Maps",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
+  },
+  {
+    "file": "html5.svg",
+    "icon": "logos:html-5",
+    "name": "HTML5",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
+  },
+  {
+    "file": "java.svg",
+    "icon": "logos:java",
+    "name": "Java",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.java.com/"
+  },
+  {
+    "file": "javascript.svg",
+    "icon": "logos:javascript",
+    "name": "JavaScript",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
+  },
+  {
+    "file": "kotlin.svg",
+    "icon": "logos:kotlin-icon",
+    "name": "Kotlin",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true
+  },
+  {
+    "file": "mediapipe.svg",
+    "icon": "simple-icons:mediapipe",
+    "name": "MediaPipe",
+    "kind": "mono, coloured #0097A7",
+    "source": "simple-icons@16.39.0",
+    "author": "Simple Icons",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/simple-icons/simple-icons",
+    "trademark": true
   },
   {
     "file": "mysql.svg",
@@ -180,104 +336,14 @@
     "markUrl": "https://spring.io/"
   },
   {
-    "file": "tailwindcss.svg",
-    "icon": "logos:tailwindcss-icon",
-    "name": "Tailwind CSS",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
+    "file": "sqlite.svg",
+    "icon": "simple-icons:sqlite",
+    "name": "SQLite",
+    "kind": "mono, coloured #0F80CC",
+    "source": "simple-icons@16.39.0",
+    "author": "Simple Icons",
     "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://tailwindcss.com/"
-  },
-  {
-    "file": "typescript.svg",
-    "icon": "logos:typescript-icon",
-    "name": "Typescript",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://www.typescriptlang.org/"
-  },
-  {
-    "file": "javascript.svg",
-    "icon": "logos:javascript",
-    "name": "JavaScript",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true
-  },
-  {
-    "file": "html5.svg",
-    "icon": "logos:html-5",
-    "name": "HTML5",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true
-  },
-  {
-    "file": "css.svg",
-    "icon": "logos:css",
-    "name": "CSS",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true
-  },
-  {
-    "file": "threejs.svg",
-    "icon": "logos:threejs",
-    "name": "Three.js",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true
-  },
-  {
-    "file": "d3.svg",
-    "icon": "logos:d3",
-    "name": "D3.js",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true
-  },
-  {
-    "file": "flutter.svg",
-    "icon": "logos:flutter-icon",
-    "name": "Flutter",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true
-  },
-  {
-    "file": "dart.svg",
-    "icon": "logos:dart",
-    "name": "Dart",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
+    "url": "https://github.com/simple-icons/simple-icons",
     "trademark": true
   },
   {
@@ -292,9 +358,21 @@
     "trademark": true
   },
   {
-    "file": "kotlin.svg",
-    "icon": "logos:kotlin-icon",
-    "name": "Kotlin",
+    "file": "tailwindcss.svg",
+    "icon": "logos:tailwindcss-icon",
+    "name": "Tailwind CSS",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://tailwindcss.com/"
+  },
+  {
+    "file": "threejs.svg",
+    "icon": "logos:threejs",
+    "name": "Three.js",
     "kind": "colour",
     "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
     "author": "Gil Barbara",
@@ -303,69 +381,27 @@
     "trademark": true
   },
   {
-    "file": "firebase.svg",
-    "icon": "logos:firebase-icon",
-    "name": "Firebase",
+    "file": "typescript.svg",
+    "icon": "logos:typescript-icon",
+    "name": "Typescript",
     "kind": "colour",
     "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
     "author": "Gil Barbara",
     "licence": "CC0-1.0",
     "url": "https://github.com/gilbarbara/logos",
-    "trademark": true
+    "trademark": true,
+    "markUrl": "https://www.typescriptlang.org/"
   },
   {
-    "file": "sqlite.svg",
-    "icon": "simple-icons:sqlite",
-    "name": "SQLite",
-    "kind": "mono, coloured #0F80CC",
-    "source": "simple-icons@16.39.0",
-    "author": "Simple Icons",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/simple-icons/simple-icons",
-    "trademark": true
-  },
-  {
-    "file": "dynamodb.svg",
-    "icon": "logos:aws-dynamodb",
-    "name": "Amazon DynamoDB",
+    "file": "webrtc.svg",
+    "icon": "logos:webrtc",
+    "name": "WebRTC",
     "kind": "colour",
     "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
     "author": "Gil Barbara",
     "licence": "CC0-1.0",
     "url": "https://github.com/gilbarbara/logos",
-    "trademark": true
-  },
-  {
-    "file": "googlemaps.svg",
-    "icon": "logos:google-maps",
-    "name": "Google Maps",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true
-  },
-  {
-    "file": "mediapipe.svg",
-    "icon": "simple-icons:mediapipe",
-    "name": "MediaPipe",
-    "kind": "mono, coloured #0097A7",
-    "source": "simple-icons@16.39.0",
-    "author": "Simple Icons",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/simple-icons/simple-icons",
-    "trademark": true
-  },
-  {
-    "file": "bedrock.svg",
-    "icon": "AWS Architecture Icons: Arch_Amazon-Bedrock_48",
-    "name": "Amazon Bedrock",
-    "kind": "colour",
-    "source": "aws-icons@3.3.0 (official AWS Architecture Icons)",
-    "author": "Amazon Web Services",
-    "licence": "AWS Architecture Icons terms",
-    "url": "https://aws.amazon.com/architecture/icons/",
-    "trademark": true
+    "trademark": true,
+    "markUrl": "https://www.webrtc.org/"
   }
 ]

@@ -2,6 +2,9 @@
 // - slug 는 index.html 의 data-slug 와 같아야 합니다.
 // - kind: 'app' 이면 폰 목업, 'web' 이면 맥북 목업에 cover 화면이 들어갑니다.
 // - stack 의 icon 은 assets/icons/ 의 파일 이름(확장자 빼고). 없으면 글자만 나옵니다.
+// - arch: 아키텍처 그림. tiers(왼쪽→오른쪽 단) 안에 nodes, edges 는 [보내는 id, 받는 id, 선 글자(생략 가능)].
+//   node 의 parts 는 카드 안 내부 모듈, tier 의 zone 은 같은 클라우드를 묶는 점선 상자 이름.
+//   선은 옆 단이나 같은 단끼리만 잇는다 (한 단을 건너뛰면 선이 다른 칸을 지나간다).
 // - 비워 둔 항목(빈 배열, 빈 문자열)은 페이지에서 그 칸이 통째로 빠집니다.
 // - hawe 는 학술대회 논문, tripic·tripcanvas·watchman 은 각 저장소 내용으로 채웠습니다.
 window.PROJECTS = [
@@ -17,26 +20,64 @@ window.PROJECTS = [
     stack: [
       { name: 'SwiftUI', icon: 'swift' },
       { name: 'Kotlin (Compose)', icon: 'kotlin' },
-      { name: 'Spring Boot', icon: 'spring' },
+      { name: 'Spring Boot (Java 25)', icon: 'spring' },
+      { name: 'Spring Security, JWT' },
+      { name: 'MyBatis, Flyway' },
       { name: 'MySQL (RDS)', icon: 'mysql' },
       { name: 'Docker', icon: 'docker' },
-      { name: 'AWS', icon: 'aws' },
+      { name: 'GitHub Actions, GHCR', icon: 'github' },
+      { name: 'AWS EC2', icon: 'aws' },
+      { name: 'AWS Lambda (ECR)', icon: 'aws-lambda' },
+      { name: 'Amazon S3', icon: 'aws-s3' },
       { name: 'Amazon Bedrock', icon: 'bedrock' },
+      { name: 'CLIP, ONNX Runtime' },
+      { name: 'LiteRT, Core ML' },
+      { name: 'ML Kit, Vision' },
     ],
+    arch: {
+      tiers: [
+        { label: '클라이언트', nodes: [
+          { id: 'app', name: '모바일 앱', sub: 'iOS (SwiftUI), Android (Kotlin, Compose)', icon: 'swift',
+            parts: ['온디바이스 그림 인식: 소형 CNN (LiteRT, Core ML)', '온디바이스 얼굴 검출: 모자이크 후 업로드 (ML Kit, Vision)'] },
+        ] },
+        { label: 'API 서버', zone: 'AWS VPC, 퍼블릭 서브넷', nodes: [
+          { id: 'api', name: 'EC2, Docker, Spring Boot', sub: 'Java 25', icon: 'spring',
+            parts: ['Spring Security, JWT', 'MyBatis, Flyway', '일일 미션 파이프라인: 생성 → 제출 → 적합도 판정 → 열람 해제', '미션 스케줄러: 틀 선택(밴딧), 결과 재검증', '커밋 후 비동기 처리'] },
+        ] },
+        { label: 'AWS 서비스와 외부 LLM', nodes: [
+          { id: 'vision', name: '비전 서비스', sub: 'AWS Lambda, ECR 컨테이너', icon: 'aws-lambda',
+            parts: ['ONNX Runtime', 'CLIP 사진-주제 적합도', '다국어 문장 임베딩'] },
+          { id: 's3', name: 'Amazon S3', sub: '사진, 그림 파일 저장', icon: 'aws-s3' },
+          { id: 'db', name: 'RDS, MySQL', sub: '프라이빗 서브넷', icon: 'mysql',
+            parts: ['그룹, 미션, 제출, 댓글'] },
+          { id: 'llm', name: 'LLM 게이트웨이', sub: 'Amazon Bedrock (Claude)', icon: 'bedrock',
+            parts: ['미션 문장 생성'] },
+        ] },
+      ],
+      edges: [
+        ['app', 'api', 'HTTPS, REST, JWT, 푸시'],
+        ['api', 'vision', '적합도 판정'],
+        ['api', 's3', '파일'],
+        ['api', 'db', 'JDBC'],
+        ['api', 'llm', '톤, 주제 → 미션 문장'],
+      ],
+    },
     cover: 'assets/projects/hawe-0.png',
     links: [
       { label: '논문 PDF', href: 'assets/papers/hawe-kaicts-2026.pdf' },
       { label: 'GitHub', href: 'https://github.com/Maenghansoo1/Sapphire' },
     ],
     overview: [
-      '청년의 사회적 고립이 커지는 가운데, 연락할 구실이 없거나 형식이 부담스러우면 메신저가 있어도 접촉은 잘 늘지 않습니다.',
-      'HA‘WE 는 그룹의 관계(연인, 가족, 친구)에 맞춘 AI 미션을 매일 발행해, 사진, 글, 그림으로 가볍게 일상을 나누는 계기를 만듭니다.',
+      '19~34세 청년의 4.7%(약 47만 5천 명)가 고립 상태이고, 2017년에서 2021년 사이 20대 우울증 진료 인원은 127.1%, 불안장애는 86.8% 늘었습니다. 전화나 화상으로 매일 접촉한 사람은 우울 위험이 낮았다는 연구가 있지만, 메신저가 있어도 연락할 구실이 없거나 형식이 부담스러우면 접촉은 잘 늘지 않습니다.',
+      'HA‘WE 는 그룹의 관계(연인, 가족, 친구)에 맞춘 AI 미션을 매일 발행해, 사진, 글, 그림으로 가볍게 일상을 나누는 계기를 만듭니다. 2026 한국인공지능융합기술학회 추계학술대회에서 논문으로 발표했습니다.',
     ],
     features: [
-      { title: '관계 맞춤 AI 미션', desc: '서버가 미션 틀을 정하고 LLM(Claude)은 빈칸만 채웁니다. 관계별 말투와 금지 주제를 지키고, 최근 미션과 겹치면 다시 만듭니다.' },
-      { title: '반응을 배우는 미션 선택', desc: '톰슨 샘플링 기반 멀티 암드 밴딧으로 참여율과 제출 충실도가 높은 틀을 점점 자주 냅니다.' },
-      { title: '사진과 그림 AI 피드백', desc: 'CLIP 으로 사진과 주제의 적합도를 계산하고, 기기 안의 소형 CNN 이 그림을 실시간으로 추측합니다.' },
-      { title: '얼굴 모자이크', desc: '사진 속 얼굴을 기기 안에서 찾아 가리고, 서버에는 모자이크된 이미지만 올립니다.' },
+      { title: '관계 맞춤 AI 미션', desc: '구조는 서버가, 빈칸은 LLM(Claude)이 채웁니다. 날짜, 관계별 말투와 금지 주제, 틀의 주의점, 최근 미션을 함께 넘기고, 도구 호출로 JSON 형식을 강제합니다.' },
+      { title: '반응을 배우는 미션 선택', desc: '발행 때마다 전날과 겹치지 않게 사진, 글, 그림 중 매체를 정하고, 참여율과 제출 충실도를 보상으로 삼는 톰슨 샘플링 밴딧이 반응 좋은 틀을 더 자주 냅니다.' },
+      { title: 'AI 마스코트 ‘별이’의 사진 평가', desc: 'CLIP ViT-B/32 이미지 인코더와 다국어 텍스트 인코더로 사진이 주제에 맞는지 계산하고, 별이가 그룹원처럼 점수와 칭찬을 댓글로 남깁니다.' },
+      { title: '기기 안 그림 인식', desc: 'Quick, Draw! 50개 범주로 학습해 int8 로 양자화한 158KB CNN 이, 획을 그을 때마다 기기 안에서 그림을 추측합니다.' },
+      { title: '얼굴 모자이크', desc: 'Android ML Kit 와 iOS Vision 으로 얼굴을 찾아 자동으로 가리고, 사용자가 풀거나 더할 수 있습니다. 원본은 기기 밖으로 나가지 않습니다.' },
+      { title: '뜻으로 찾는 지난 미션', desc: '검색어와 미션 문장 벡터의 의미 유사도에 Nori 형태소 분석기로 뽑은 명사 일치 점수를 더해, 검색어가 그대로 없어도 비슷한 미션을 찾습니다.' },
     ],
     my: [
       'iOS(SwiftUI) 앱 개발: Figma 변수 기준 색과 폰트 토큰과 공통 컴포넌트(버튼, 칩, 입력창, 아바타 등) 디자인 시스템 구축',
@@ -49,13 +90,43 @@ window.PROJECTS = [
       'Cordova 하이브리드 앱을 정리하고 iOS와 Android 네이티브로 프론트엔드 구조 일원화',
     ],
     challenges: [
-      { title: '호출이 적은 비전 서비스의 비용', problem: '사진 제출, 미션 발행, 검색 때만 쓰이는 비전 모델을 상시 서버에 두면 자원이 낭비됩니다.', solution: '비전 서비스를 AWS Lambda 로 분리해 호출된 만큼만 과금되게 하고, API 서버와 구조적으로 떼어 유지보수성을 높였습니다.' },
-      { title: 'LLM 응답의 형식과 품질', problem: '자유롭게 생성하면 길이, 금지어, 형식이 흔들리고 최근 미션과 비슷해집니다.', solution: '도구 호출로 JSON 형식을 강제하고, 서버가 길이, 금지어, 유사도를 다시 검증해 실패하면 재시도하거나 예비 문장을 발행합니다.' },
+      { title: '비전 모델 용량 줄이기 (ONNX)',
+        problem: 'CLIP 사진 인코더와 다국어 글 인코더를 PyTorch 로 돌리면 프로그램 약 1.2GB 에 모델 약 1.1GB 가 필요하고, 처음 켤 때마다 Hugging Face 에서 모델을 받아야 해 서버에 올리기 무거웠습니다.',
+        solution: '두 인코더를 ONNX 로 바꾸고 가중치를 fp16 으로 저장해, PyTorch 없이 onnxruntime 만으로 돌게 했습니다. 팀 평가 사진 5,140쌍에서 PyTorch 대비 점수 차이는 최대 0.00045, 판정이 바뀐 쌍은 0개였고 ROC-AUC 도 같았습니다. 크기가 1/4 인 int8 은 점수 차이가 최대 0.07~0.13 이라 쓰지 않았습니다.',
+        charts: [
+          { title: '비전 서비스 배포 크기', sub: '프로그램 + 모델', rows: [
+            { label: 'PyTorch', segs: [{ v: 1200, label: '프로그램 1.2GB', tone: 'soft' }, { v: 1100, label: '모델 1.1GB', tone: 'mute' }], total: '약 2.3GB' },
+            { label: 'ONNX fp16', segs: [{ v: 230, label: '230MB', tone: 'ink' }, { v: 449, label: '모델 449MB', tone: 'mute' }], total: '약 0.68GB', hl: true },
+          ] },
+          { title: 'ONNX 모델 파일', sub: '사진 인코더 + 글 인코더', rows: [
+            { label: 'fp32', segs: [{ v: 352, label: '사진 352MB', tone: 'soft' }, { v: 541, label: '글 541MB', tone: 'mute' }], total: '893MB' },
+            { label: 'fp16', segs: [{ v: 176, label: '사진 176MB', tone: 'ink' }, { v: 270, label: '글 270MB', tone: 'mute' }], total: '446MB', hl: true },
+          ] },
+        ] },
+      { title: '판정 서버의 메모리 부족과 비용',
+        problem: 'EC2(t3.small, 가용 약 1.9GB) 한 대에 API 서버와 430MB 판정 모델을 함께 띄우자 메모리가 1.62GB(85%)까지 찼습니다. 서버를 4GB 로 키우거나 판정 전용 EC2 를 하나 더 두면 둘 다 월 $38 이 듭니다.',
+        solution: '사진 제출 때만 쓰이는 판정을 ECR 컨테이너 기반 Lambda 로 떼어 내 필요할 때만 실행했습니다. EC2 는 API 만 남아 0.97GB(51%)로 내려갔고, 월 비용은 $38 에서 $19 로 약 51% 줄었습니다 (1년이면 약 $228). Lambda 는 월 무료 한도의 약 15%만 쓰고, 한도가 없어도 월 약 $1 입니다.',
+        charts: [
+          { title: 'EC2 메모리 사용량', sub: 't3.small, 가용 약 1.9GB', max: 1900, rows: [
+            { label: '전환 전', segs: [{ v: 320, label: 'OS 320MB', tone: 'mute' }, { v: 610, label: 'API 610MB', tone: 'soft' }, { v: 690, label: '판정 690MB', tone: 'ink' }], total: '1.62GB (85%)' },
+            { label: '전환 후', segs: [{ v: 320, label: 'OS 320MB', tone: 'mute' }, { v: 650, label: 'API 650MB', tone: 'soft' }], total: '0.97GB (51%)', hl: true },
+          ] },
+          { title: '사진 판정 월 비용', sub: '서울 리전 온디맨드', rows: [
+            { label: 'EC2 증설', sub: 't3.medium 1대', segs: [{ v: 38, tone: 'mute' }], total: '$38' },
+            { label: '판정 전용 EC2', sub: 't3.small 2대', segs: [{ v: 19, tone: 'mute' }, { v: 19, tone: 'mute' }], total: '$38' },
+            { label: 'Lambda 분리', sub: 't3.small + Lambda', segs: [{ v: 19, tone: 'ink' }], total: '$19', hl: true },
+          ] },
+        ],
+        note: '비용은 사진 월 3,000건을 가정한 예상값입니다 (t3.small $0.026/h, t3.medium $0.052/h, Lambda $0.0000166667/GB-초, ECR 약 $0.1). RDS, S3, 퍼블릭 IPv4 같은 공통 비용은 모든 구성에서 같아 뺐습니다.' },
+      { title: 'LLM 응답의 형식과 품질', problem: '자유롭게 생성하면 길이, 금지어, 형식이 흔들리고 최근 미션과 비슷해집니다.', solution: '도구 호출로 JSON 형식을 강제하고, 서버가 길이, 금지어, 형식, 최근 미션 유사도를 다시 검증합니다. 실패하면 재시도하거나 예비 문장을 발행해 미션이 비는 날이 없게 했습니다.' },
     ],
     results: [
       '자체 사진 평가 ROC-AUC 0.958',
-      '그림 인식 CNN 158KB, top-3 93.1%',
-      'KAICTS 학술대회 논문 발표 (2026)',
+      '그림 인식 CNN 158KB (int8 양자화), Quick, Draw! 50개 범주 Top-1 정확도 93.1%',
+      'ONNX fp16 전환으로 비전 서비스 배포 크기 약 2.3GB → 약 0.68GB (판정 변화 0건)',
+      '판정 Lambda 분리로 EC2 메모리 85% → 51%, 사진 판정 월 예상 비용 $38 → $19',
+      '2026 한국인공지능융합기술학회 추계학술대회 논문 발표',
+      '논문으로 AI 챌린지 부문 우수상 수상 ((사)부산인공지능융합기술협회장상)',
     ],
     gallery: ['assets/projects/hawe-0.png', 'assets/projects/hawe-1.png', 'assets/projects/hawe-2.png', 'assets/projects/hawe-3.png', 'assets/projects/hawe-4.png', 'assets/projects/hawe-5.png'],
   },
@@ -76,6 +147,36 @@ window.PROJECTS = [
       { name: 'Google Maps API', icon: 'googlemaps' },
       { name: 'Geolocator' },
     ],
+    arch: {
+      tiers: [
+        { label: '클라이언트', nodes: [
+          { id: 'app', name: 'Flutter 앱', sub: 'iOS, Android 한 코드', icon: 'flutter',
+            parts: ['위치 5m 단위, 3m 미만 버림', '10개 또는 30초마다 묶어 저장', '앱 재실행 시 기록 이어 가기', '사진 핀'] },
+          { id: 'admin', name: '관리자 화면', sub: '신고 처리, 1:1 문의',
+            parts: ['신고 게시물, 사용자 처리', '실시간 채팅 답변', '계정 삭제 예정 표시'] },
+        ] },
+        { label: '백엔드', zone: 'Firebase, Google', nodes: [
+          { id: 'auth', name: 'Firebase Auth', sub: '회원가입, 로그인', icon: 'firebase' },
+          { id: 'fs', name: 'Cloud Firestore', sub: '실시간 문서 DB', icon: 'firebase',
+            parts: ['게시물, 좋아요, 댓글, 저장', '이동 경로', '여행 계획, 친구 초대', 'DM, 1:1 문의'] },
+          { id: 'st', name: 'Cloud Storage', sub: '게시물, 프로필 사진', icon: 'firebase' },
+          { id: 'maps', name: 'Google Maps API', sub: '지도, 동선, 사진 핀', icon: 'googlemaps' },
+        ] },
+        { label: '예약 작업', nodes: [
+          { id: 'fn', name: 'Cloud Functions', sub: '매일 실행', icon: 'firebase',
+            parts: ['삭제 예정 7일 지난 계정', '인증 정보 삭제', '게시물 함께 삭제'] },
+        ] },
+      ],
+      edges: [
+        ['app', 'auth'],
+        ['app', 'fs', '묶어서 저장'],
+        ['app', 'st'],
+        ['app', 'maps'],
+        ['admin', 'fs', '신고, 채팅'],
+        ['fn', 'auth', '계정 삭제'],
+        ['fn', 'fs', '게시물 삭제'],
+      ],
+    },
     cover: 'assets/projects/tripic-0.png',
     links: [{ label: 'GitHub', href: 'https://github.com/Maenghansoo1/my-tripic' }],
     overview: [
@@ -126,6 +227,32 @@ window.PROJECTS = [
       { name: 'SQLite', icon: 'sqlite' },
       { name: 'D3 (d3-geo)', icon: 'd3' },
     ],
+    arch: {
+      tiers: [
+        { label: '브라우저', nodes: [
+          { id: 'web', name: '웹 화면', sub: 'React, TypeScript, Tailwind CSS', icon: 'react',
+            parts: ['여행별 정리 탭', '연도 › 나라 보관함', '드래그 앤 드롭', 'd3-geo 지도', 'A4 PDF 저장', '날씨, 시차 위젯'] },
+        ] },
+        { label: 'Next.js 서버', nodes: [
+          { id: 'api', name: 'API 라우트', sub: 'Next.js', icon: 'nextjs',
+            parts: ['scrypt 비밀번호 해시', '30일 세션 토큰 (해시만 저장)', '항목별 필드 정의로 검증', '바우처 주인 확인', '날씨 캐시 확인'] },
+        ] },
+        { label: '저장소와 외부 API', nodes: [
+          { id: 'db', name: 'SQLite', sub: '파일 하나로 된 DB', icon: 'sqlite',
+            parts: ['사용자, 세션', '여행, 항목', '도시 검색 캐시 (1개월)', '월별 기온 캐시 (1년)'] },
+          { id: 'files', name: '서버 파일 저장소', sub: '공개 폴더 밖',
+            parts: ['예약 바우처', '10MB 제한', '캐시 금지 헤더'] },
+          { id: 'meteo', name: 'Open-Meteo', sub: '외부 날씨 API',
+            parts: ['도시 검색', '최근 10년 월별 기온'] },
+        ] },
+      ],
+      edges: [
+        ['web', 'api', 'httpOnly 쿠키'],
+        ['api', 'db'],
+        ['api', 'files', '주인 확인 후 전송'],
+        ['api', 'meteo', '처음 한 번만'],
+      ],
+    },
     cover: 'assets/projects/tripcanvas-0.webp',
     links: [{ label: 'GitHub', href: 'https://github.com/leekyounghwan/TripCanvas' }],
     overview: [
@@ -173,6 +300,30 @@ window.PROJECTS = [
       { name: 'MySQL', icon: 'mysql' },
       { name: 'AWS EC2, RDS', icon: 'aws' },
     ],
+    arch: {
+      tiers: [
+        { label: '브라우저', nodes: [
+          { id: 'me', name: '내 브라우저', sub: 'HTML, CSS, JavaScript', icon: 'mediapipe',
+            parts: ['MediaPipe 얼굴 인식', '고개 방향, 자리 비움 감지', '영상은 브라우저 안에서만', '집중 통계 화면'] },
+          { id: 'peer', name: '스터디원 브라우저', sub: '그룹방 참가자', icon: 'webrtc',
+            parts: ['영상 통화', '집중 현황 공유'] },
+        ] },
+        { label: '서버', zone: 'AWS EC2', nodes: [
+          { id: 'api', name: 'Spring Boot 서버', sub: 'REST, WebSocket', icon: 'spring',
+            parts: ['STOMP 시그널링', '그룹방', '집중 기록, 포인트', '로그인, 플래너'] },
+        ] },
+        { label: '데이터', zone: 'AWS RDS', nodes: [
+          { id: 'db', name: 'MySQL', sub: '관계형 DB', icon: 'mysql',
+            parts: ['회원', '세션별 집중 기록', '포인트', '그룹, 플래너'] },
+        ] },
+      ],
+      edges: [
+        ['me', 'peer', 'WebRTC P2P 영상'],
+        ['me', 'api', 'STOMP, REST'],
+        ['peer', 'api', 'STOMP'],
+        ['api', 'db'],
+      ],
+    },
     cover: 'assets/projects/watchman-0.webp',
     links: [{ label: 'GitHub', href: 'https://github.com/andy051127/watchman-springboot' }],
     overview: [
@@ -214,6 +365,38 @@ window.PROJECTS = [
       { name: 'DynamoDB', icon: 'dynamodb' },
       { name: 'S3', icon: 'aws' },
     ],
+    arch: {
+      tiers: [
+        { label: '현장 화면', nodes: [
+          { id: 'kiosk', name: '키오스크, QR 등록', sub: '손님용', icon: 'html5',
+            parts: ['입력 형식 검사', '인원 −/+ 버튼', '입장 번호, 예상 대기'] },
+          { id: 'booth', name: '촬영 부스', sub: '순번 입력 후 촬영',
+            parts: ['DSLR 4컷', '프레임 선택', '바로 인화'] },
+          { id: 'admin', name: '운영 대시보드', sub: '운영진용', icon: 'javascript',
+            parts: ['웨이팅 리스트, 상태 배지', '인화 관리', '재인쇄, 문자 재발송, 취소'] },
+        ] },
+        { label: '서버', nodes: [
+          { id: 'api', name: 'FastAPI', sub: 'AWS Lambda', icon: 'fastapi',
+            parts: ['웨이팅 등록', '다음 팀 자동 호출', '상태 변경 (6단계)', '인화, 문자 요청'] },
+        ] },
+        { label: '데이터와 알림', nodes: [
+          { id: 'ddb', name: 'DynamoDB', sub: 'AWS', icon: 'dynamodb',
+            parts: ['웨이팅 순번', '대기, 촬영, 인화 상태'] },
+          { id: 's3', name: 'Amazon S3', sub: 'AWS', icon: 'aws-s3',
+            parts: ['촬영 사진'] },
+          { id: 'sms', name: '문자 발송', sub: 'SMS',
+            parts: ['호출 알림', '인화 완료 알림'] },
+        ] },
+      ],
+      edges: [
+        ['kiosk', 'api', '주기적 조회'],
+        ['booth', 'api', '촬영, 인화'],
+        ['admin', 'api', '주기적 조회'],
+        ['api', 'ddb'],
+        ['api', 's3'],
+        ['api', 'sms'],
+      ],
+    },
     cover: 'assets/projects/pikcha-0.webp',
     links: [{ label: 'GitHub', href: 'https://github.com/andy051127/pik-cha' }],
     overview: [
@@ -225,6 +408,53 @@ window.PROJECTS = [
       { title: '촬영과 바로 인화', desc: '부스에서 순번만 입력하면 DSLR 로 4컷을 찍고, 프레임을 골라 그 자리에서 인화합니다.' },
       { title: '자동 호출과 문자 알림', desc: '촬영이 끝나면 다음 팀을 자동으로 부르고, 인화가 끝나면 문자로 알려 줍니다.' },
       { title: '운영 대시보드', desc: '웨이팅 리스트와 사진 인화 관리 화면에서 대기, 촬영, 인화 상태를 한눈에 보고, 재인쇄와 문자 재발송, 취소를 처리합니다.' },
+    ],
+    // 시스템 플로우: 단계마다 화면을 목업(ipad, phone, laptop)에 넣고, next 는 다음 단계로 넘어가는 화살표 글
+    flow: [
+      { who: '손님', title: '웨이팅 등록', desc: 'QR 을 찍으면 휴대폰에서, 현장에서는 태블릿 키오스크에서 학과, 학번, 이름, 전화번호, 인원을 입력합니다.',
+        layout: 'pair',
+        screens: [
+          { device: 'ipad', src: 'assets/projects/pikcha-flow/t-form.webp', alt: '태블릿 키오스크 웨이팅 등록 화면' },
+          { device: 'phone', src: 'assets/projects/pikcha-flow/m-form.webp', alt: '휴대폰 웨이팅 등록 화면' },
+        ],
+        next: '등록 요청' },
+      { who: '손님', title: '입장 번호와 대기 확인', desc: '등록이 끝나면 입장 번호와 앞에 남은 팀 수, 예상 대기 시간을 보여 주고 같은 내용을 문자로 보냅니다. 휴대폰에서는 순번과 인화 상태를 계속 확인합니다.',
+        layout: 'pair',
+        screens: [
+          { device: 'ipad', src: 'assets/projects/pikcha-flow/t-done.webp', alt: '태블릿 등록 완료 화면, 입장 번호 4번' },
+          { device: 'phone', src: 'assets/projects/pikcha-flow/m-status.webp', alt: '휴대폰 입장 순서와 인화 상태 화면' },
+        ],
+        next: '웨이팅 리스트에 추가' },
+      { who: '운영진', title: '대시보드에서 호출', desc: '등록한 팀이 웨이팅 리스트에 바로 올라옵니다. 촬영이 끝나면 다음 팀을 자동으로 호출하고 문자를 보내며, 운영진은 상태를 보고 문자 재발송이나 취소를 처리합니다.',
+        layout: 'solo',
+        screens: [
+          { device: 'laptop', pages: [
+            { src: 'assets/projects/pikcha-0.webp', alt: '운영 대시보드와 휴대폰 위젯 화면' },
+            { src: 'assets/projects/pikcha-1.webp', alt: '운영 대시보드 웨이팅 리스트 화면' },
+            { src: 'assets/projects/pikcha-2.webp', alt: '운영 대시보드 사진 인화 관리 화면' },
+          ] },
+        ],
+        next: '호출 문자' },
+      { who: '손님', title: '부스에서 촬영', desc: '호출을 받은 손님이 부스에서 입장 번호를 입력하고, 인화 수량을 고른 뒤 카운트다운에 맞춰 8장을 찍습니다. 그중 4장과 프레임을 고르면 인화를 요청합니다.',
+        layout: 'pages',
+        screens: [
+          { device: 'ipad', pages: [
+            { src: 'assets/projects/pikcha-flow/b-main.webp', label: '시작', alt: '촬영 부스 시작 화면' },
+            { src: 'assets/projects/pikcha-flow/b-number.webp', label: '입장 번호', alt: '입장 번호 입력 화면' },
+            { src: 'assets/projects/pikcha-flow/b-qty.webp', label: '수량', alt: '사진 수량 선택 화면' },
+            { src: 'assets/projects/pikcha-flow/b-count.webp', label: '카운트다운', alt: '촬영 카운트다운 화면' },
+            { src: 'assets/projects/pikcha-flow/b-shot.webp', label: '촬영', alt: '촬영 중 화면, 촬영 횟수와 남은 시간' },
+            { src: 'assets/projects/pikcha-flow/b-select.webp', label: '사진 고르기', alt: '찍은 사진 중 4장을 고르는 화면' },
+            { src: 'assets/projects/pikcha-flow/b-frame.webp', label: '프레임', alt: '로고, 색, 프레임을 고르는 화면' },
+          ] },
+        ],
+        next: '인화 요청' },
+      { who: '운영진, 손님', title: '인화와 완료 알림', desc: '부스는 인화하는 동안 사진을 저장할 QR 을 보여 주고, 요청은 사진 인화 관리 화면에 쌓입니다. 인화가 끝나면 손님에게 완료 문자를 보내고, 실패하면 재인쇄합니다.',
+        layout: 'over',
+        screens: [
+          { device: 'laptop', src: 'assets/projects/pikcha-flow/a-print.webp', alt: '운영 대시보드 사진 인화 관리 화면' },
+          { device: 'ipad', src: 'assets/projects/pikcha-flow/b-print.webp', alt: '인화 중 사진 저장 QR 화면' },
+        ] },
     ],
     my: [
       '손님용 웨이팅 등록 화면과 등록 완료 화면 구현 (입장 번호, 앞 대기 팀 수, 예상 대기 시간 안내)',
@@ -258,6 +488,32 @@ window.PROJECTS = [
       { name: 'CSS', icon: 'css' },
       { name: 'JavaScript', icon: 'javascript' },
     ],
+    arch: {
+      tiers: [
+        { label: '데이터', nodes: [
+          { id: 'data', name: 'project-data.js', sub: '프로젝트 내용 한 파일', icon: 'javascript',
+            parts: ['개요, 기능, 기술', '맡은 일, 트러블슈팅', '아키텍처'] },
+        ] },
+        { label: '스크립트와 스타일', nodes: [
+          { id: 'main', name: 'main.js', sub: '메인 페이지 동작', icon: 'javascript',
+            parts: ['연도 히스토리', '목업 쇼케이스', '기술 스택 필터', '글자 모션'] },
+          { id: 'render', name: 'project.js', sub: '상세 페이지 그리기', icon: 'javascript',
+            parts: ['?p=slug 로 찾기', '빈 항목은 칸째 빼기', '아키텍처 선 잇기'] },
+          { id: 'css', name: 'style.css', sub: '두 페이지 공용', icon: 'css' },
+        ] },
+        { label: '페이지', nodes: [
+          { id: 'index', name: '메인 페이지', sub: 'index.html', icon: 'html5' },
+          { id: 'detail', name: '상세 페이지', sub: 'project.html 하나', icon: 'html5' },
+        ] },
+      ],
+      edges: [
+        ['data', 'render', '같은 틀로'],
+        ['main', 'index'],
+        ['render', 'detail'],
+        ['css', 'index'],
+        ['css', 'detail'],
+      ],
+    },
     cover: 'assets/projects/portfolio-0.webp',
     links: [{ label: 'GitHub', href: 'https://github.com/leekyounghwan/portfolio' }],
     overview: [
